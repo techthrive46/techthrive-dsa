@@ -1,4 +1,7 @@
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
+import { AlgorithmGuide } from "@/components/AlgorithmGuide";
+import { SEARCHING_GUIDES } from "@/lib/guides/searching";
 import {
   SEARCH_ALGOS,
   SEARCH_ALGO_LIST,
@@ -22,10 +25,11 @@ export async function generateMetadata({ params }: PageProps) {
   const { algorithm: slug } = await params;
   if (!isSearchAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = SEARCH_ALGOS[slug];
-  return {
+  return pageMetadata({
     title: `${algo.name} — AlgoThrive`,
-    description: algo.blurb,
-  };
+    description: SEARCHING_GUIDES[slug].summary,
+    path: `/searching/${slug}`,
+  });
 }
 
 export default async function SearchingAlgorithmPage({ params }: PageProps) {
@@ -35,5 +39,10 @@ export default async function SearchingAlgorithmPage({ params }: PageProps) {
     notFound();
   }
 
-  return <SearchVisualizer algoKey={slug} />;
+  return (
+    <main className="flex flex-1 flex-col">
+      <SearchVisualizer algoKey={slug} />
+      <AlgorithmGuide name={SEARCH_ALGOS[slug].name} guide={SEARCHING_GUIDES[slug]} />
+    </main>
+  );
 }

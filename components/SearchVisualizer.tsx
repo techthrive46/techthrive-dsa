@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useUrlSync } from "@/hooks/useUrlSync";
 import { ShareLinkButton } from "@/components/ShareLinkButton";
+import { ReportStepButton } from "@/components/FeedbackLink";
 import Link from "next/link";
 import {
   MAX_TARGET,
@@ -69,7 +70,7 @@ function SearchVisualizerInner({
         : "searching…";
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-1 flex-col gap-6 px-5 py-10">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
@@ -81,6 +82,11 @@ function SearchVisualizerInner({
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <h1 className="heading-slab text-3xl sm:text-4xl">{algo.name}</h1>
             <ShareLinkButton />
+            <ReportStepButton
+              step={player.currentIndex}
+              totalSteps={player.totalFrames}
+              caption={player.currentFrame.caption}
+            />
           </div>
         </div>
         <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
@@ -185,7 +191,7 @@ function SearchVisualizerInner({
           { label: "Result", value: result },
         ]}
       />
-    </main>
+    </div>
   );
 }
 

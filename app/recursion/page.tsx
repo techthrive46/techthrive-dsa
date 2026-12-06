@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 import { RECURSION_ALGO_LIST } from "@/lib/recursion";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Recursion — AlgoThrive",
   description:
     "Watch the call stack grow and shrink, and see the recursion tree branch out, frame by frame.",
-};
+  path: "/recursion",
+});
 
 export default function RecursionPage() {
   return (

@@ -77,11 +77,47 @@ On every visualizer, an **Ask AI tutor** button floats in the bottom-right corne
 
 The code is in `lib/tutor/` (API client and prompt) and `components/tutor/` (panel, key setup, Markdown renderer).
 
+## Tests
+
+```bash
+npm test          # run once
+npm run test:watch
+```
+
+The tests in `tests/` check that every visualizer tells the truth, on hand-picked edge cases plus seeded random inputs within the input limits:
+
+- **Sorting:** every algorithm ends sorted, and every algorithm marked stable really is.
+- **Searching:** every target from 1 to 20 is found or reported missing correctly.
+- **Trees:** the tree stays a valid BST in every frame, insert/delete/traversals match a reference BST, and AVL rotations never corrupt links.
+- **Recursion:** results are correct, and Tower of Hanoi makes only legal moves, 2ⁿ − 1 of them.
+- **Stacks & Queues:** results match a plain array.
+- **Inputs:** input and shared-link parsing.
+- **Code tabs:** the C++/Java/Python line tags point at real pseudocode lines, and every step the animation shows highlights some code.
+
+Run them before deploying.
+
+## Feedback and channel links
+
+Both live in `lib/site.ts`, and each link stays hidden until it is filled in:
+
+- **`SOCIAL_LINKS`:** the YouTube and Instagram URLs shown in the footer.
+- **`FEEDBACK_FORM`:** a Google Form, opened by "Send feedback" in the footer, "Report a wrong step" on every visualizer and "Report this problem" on the error page. Reports arrive with the page URL (input included), the step and its caption filled in. The comment above it explains how to get the form's `entry.…` ids.
+
+## Deploying
+
+The site lives at **https://algo.arsthrive.com** (`PRODUCTION_URL` in `lib/site.ts`). Production builds use it for canonical URLs, social preview image URLs, `robots.txt` and `sitemap.xml`; `npm run dev` uses localhost, and `NEXT_PUBLIC_SITE_URL` overrides both. Site name, colours and the per-page metadata helper are in `lib/site.ts` too.
+
+- **Social previews:** `opengraph-image.tsx` next to each page renders a 1200×630 card from `lib/og.tsx` at build time, one per topic and one per algorithm.
+- **Icons:** `app/icon.svg` is the source design; `app/favicon.ico`, `app/apple-icon.png` and `public/icons/*` are PNG/ICO renders of it.
+- **Security headers:** `next.config.ts` sets a Content Security Policy that only lets the browser connect to this site and Google's Gemini API (for the tutor), plus HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`. If you add analytics or another API, add its origin to `connect-src` (and `script-src` if it loads a script).
+
 ## Project layout
 
 - `app/` — routes; each topic has an index page and a `[slug]` page per algorithm
 - `lib/<topic>.ts` — algorithm metadata, pseudocode, and the step-by-step frame builders
 - `lib/code/` — C++ / Java / Python implementations mapped to pseudocode lines
+- `lib/guides/` — the study notes under each visualizer (complexity cases, when to use it, interview questions); each `summary` is also the page's search description and must stay under 160 characters (a test checks)
+- `assets/fonts/` — Archivo files used to draw the social preview cards
 - `lib/inputs.ts` — input validation shared by the controls and the URL reader
 - `hooks/` — frame players per topic, `useUrlSync`, `useCodeTab`
 - `components/` — canvases, controls, and the shared pseudocode/code panel

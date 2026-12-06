@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 import { SEARCH_ALGO_LIST } from "@/lib/searching";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Searching Algorithms — AlgoThrive",
   description:
-    "Watch linear and binary search step through an array, with pointers, a shrinking window and pseudocode in sync.",
-};
+    "Watch linear, binary, jump, interpolation, exponential and ternary search step through an array, with pointers, a shrinking window and pseudocode in sync.",
+  path: "/searching",
+});
 
 export default function SearchingPage() {
   return (

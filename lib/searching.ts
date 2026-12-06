@@ -356,6 +356,12 @@ export function buildSearchFrames(
         if (hit) {
           found = prev;
           status = "found";
+          push({
+            checking: prev,
+            caption: `Found ${target} at index ${prev}`,
+            note: `${comparisons} comparison${comparisons === 1 ? "" : "s"}`,
+            line: 8,
+          });
           break;
         }
 
@@ -481,6 +487,12 @@ export function buildSearchFrames(
         if (val === target) {
           found = bound;
           status = "found";
+          push({
+            checking: bound,
+            caption: `Found ${target} at index ${bound}`,
+            note: "it sat right on a bound, so no binary search needed",
+            line: 3,
+          });
           break;
         }
 

@@ -1,9 +1,7 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import {
   BarChart3,
   Search,
-  Network,
   ListTree,
   Binary,
   Layers,
@@ -13,12 +11,6 @@ import {
   Code2,
 } from "lucide-react";
 import { HeroDemo } from "@/components/hero-demo";
-
-export const metadata: Metadata = {
-  title: "AlgoThrive — Visual Data Structures & Algorithms for Students",
-  description:
-    "Learn DSA by watching it move. Play, pause and step through sorting, searching, trees and graphs on animated graph paper.",
-};
 
 const topics = [
   {
@@ -34,12 +26,6 @@ const topics = [
     desc: "Linear, binary, jump, interpolation, exponential, and ternary search.",
     count: "6 algorithms",
     to: "/searching" as const,
-  },
-  {
-    icon: Network,
-    title: "Pathfinding",
-    desc: "BFS, DFS, Dijkstra and A* across a grid maze.",
-    count: "4 algorithms",
   },
   {
     icon: ListTree,

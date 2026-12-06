@@ -1,4 +1,7 @@
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
+import { AlgorithmGuide } from "@/components/AlgorithmGuide";
+import { TREE_GUIDES } from "@/lib/guides/trees";
 import { TREE_OPS, TREE_OP_LIST, type TreeOpKey } from "@/lib/trees";
 import { TreeVisualizer } from "@/components/TreeVisualizer";
 
@@ -18,10 +21,11 @@ export async function generateMetadata({ params }: PageProps) {
   const { operation: slug } = await params;
   if (!isTreeOpKey(slug)) return { title: "Operation not found" };
   const op = TREE_OPS[slug];
-  return {
+  return pageMetadata({
     title: `${op.name} — AlgoThrive`,
-    description: op.blurb,
-  };
+    description: TREE_GUIDES[slug].summary,
+    path: `/trees/${slug}`,
+  });
 }
 
 export default async function TreeOperationPage({ params }: PageProps) {
@@ -31,5 +35,10 @@ export default async function TreeOperationPage({ params }: PageProps) {
     notFound();
   }
 
-  return <TreeVisualizer opKey={slug} />;
+  return (
+    <main className="flex flex-1 flex-col">
+      <TreeVisualizer opKey={slug} />
+      <AlgorithmGuide name={TREE_OPS[slug].name} guide={TREE_GUIDES[slug]} />
+    </main>
+  );
 }

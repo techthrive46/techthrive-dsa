@@ -1,4 +1,7 @@
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
+import { AlgorithmGuide } from "@/components/AlgorithmGuide";
+import { STACKS_QUEUES_GUIDES } from "@/lib/guides/stacksQueues";
 import {
   STRUCTURES,
   STRUCTURE_LIST,
@@ -22,10 +25,11 @@ export async function generateMetadata({ params }: PageProps) {
   const { structure: slug } = await params;
   if (!isStructureKey(slug)) return { title: "Structure not found" };
   const meta = STRUCTURES[slug];
-  return {
+  return pageMetadata({
     title: `${meta.name} — AlgoThrive`,
-    description: meta.blurb,
-  };
+    description: STACKS_QUEUES_GUIDES[slug].summary,
+    path: `/stacks-queues/${slug}`,
+  });
 }
 
 export default async function StackQueueDetailPage({ params }: PageProps) {
@@ -35,5 +39,10 @@ export default async function StackQueueDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  return <StackQueueVisualizer structureKey={slug} />;
+  return (
+    <main className="flex flex-1 flex-col">
+      <StackQueueVisualizer structureKey={slug} />
+      <AlgorithmGuide name={STRUCTURES[slug].name} guide={STACKS_QUEUES_GUIDES[slug]} />
+    </main>
+  );
 }

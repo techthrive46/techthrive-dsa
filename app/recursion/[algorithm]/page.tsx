@@ -1,4 +1,7 @@
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
+import { AlgorithmGuide } from "@/components/AlgorithmGuide";
+import { RECURSION_GUIDES } from "@/lib/guides/recursion";
 import {
   RECURSION_ALGOS,
   RECURSION_ALGO_LIST,
@@ -22,10 +25,11 @@ export async function generateMetadata({ params }: PageProps) {
   const { algorithm: slug } = await params;
   if (!isRecursionAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = RECURSION_ALGOS[slug];
-  return {
+  return pageMetadata({
     title: `${algo.name} — AlgoThrive`,
-    description: algo.blurb,
-  };
+    description: RECURSION_GUIDES[slug].summary,
+    path: `/recursion/${slug}`,
+  });
 }
 
 export default async function RecursionAlgorithmPage({ params }: PageProps) {
@@ -35,5 +39,10 @@ export default async function RecursionAlgorithmPage({ params }: PageProps) {
     notFound();
   }
 
-  return <RecursionVisualizer algoKey={slug} />;
+  return (
+    <main className="flex flex-1 flex-col">
+      <RecursionVisualizer algoKey={slug} />
+      <AlgorithmGuide name={RECURSION_ALGOS[slug].name} guide={RECURSION_GUIDES[slug]} />
+    </main>
+  );
 }

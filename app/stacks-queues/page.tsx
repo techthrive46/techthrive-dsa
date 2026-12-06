@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 import { STRUCTURE_LIST } from "@/lib/stacksQueues";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Stacks & Queues — AlgoThrive",
   description:
     "Push, pop, enqueue and dequeue — watch LIFO and FIFO order play out operation by operation.",
-};
+  path: "/stacks-queues",
+});
 
 export default function StacksQueuesPage() {
   return (
