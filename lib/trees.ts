@@ -449,16 +449,24 @@ export function buildTreeFrames(
       pivot.right = id;
       return pivotId;
     };
-    const replaceInParent = (oldId: string, newId: string) => {
-      if (rootId === oldId) {
-        rootId = newId;
-        return;
-      }
-      for (const n of nodes.values()) {
-        if (n.left === oldId) n.left = newId;
-        if (n.right === oldId) n.right = newId;
-      }
+    /**
+     * Rotates at `id` and hangs the new subtree root where `id` used to be. The parent is found
+     * before rotating: afterwards the new subtree root itself points at `id`, and repointing that
+     * link would make a node its own child.
+     */
+    const rotateInPlace = (id: string, rotate: (id: string) => string) => {
+      const parent = [...nodes.values()].find((n) => n.left === id || n.right === id) ?? null;
+      const newSubRoot = rotate(id);
+      if (!parent) rootId = newSubRoot;
+      else if (parent.left === id) parent.left = newSubRoot;
+      else parent.right = newSubRoot;
+      return newSubRoot;
     };
+    /** One rotation fixes the lowest unbalanced node; a long chain can still be lopsided above it. */
+    const doneNote = () =>
+      findUnbalanced(rootId)
+        ? "this subtree is balanced; nodes above are still lopsided, because AVL insertion rebalances after every insert, a real AVL tree never gets this skewed"
+        : "tree is balanced again";
 
     const unbalancedId = findUnbalanced(rootId);
     if (!unbalancedId) {
@@ -496,11 +504,10 @@ export function buildTreeFrames(
           note: `${pivot.value} becomes the new subtree root`,
           line: 4,
         });
-        const newSubRoot = rotateLeft(unbalancedId);
-        replaceInParent(unbalancedId, newSubRoot);
+        const newSubRoot = rotateInPlace(unbalancedId, rotateLeft);
         node.status = "idle";
         nodes.get(newSubRoot)!.status = "idle";
-        push({ caption: "Rotation complete", note: "tree is balanced again", line: 5 });
+        push({ caption: "Rotation complete", note: doneNote(), line: 5 });
       } else {
         const leftChild = nodes.get(node.left!)!;
         const leftBf = heightOf(nodes, leftChild.right) - heightOf(nodes, leftChild.left);
@@ -520,11 +527,10 @@ export function buildTreeFrames(
           note: `${pivot.value} becomes the new subtree root`,
           line: 4,
         });
-        const newSubRoot = rotateRight(unbalancedId);
-        replaceInParent(unbalancedId, newSubRoot);
+        const newSubRoot = rotateInPlace(unbalancedId, rotateRight);
         node.status = "idle";
         nodes.get(newSubRoot)!.status = "idle";
-        push({ caption: "Rotation complete", note: "tree is balanced again", line: 5 });
+        push({ caption: "Rotation complete", note: doneNote(), line: 5 });
       }
     }
   }

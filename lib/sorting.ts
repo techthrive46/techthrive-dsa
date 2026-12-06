@@ -211,7 +211,7 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
   shell: {
     key: "shell",
     name: "Shell Sort",
-    time: "O(n log² n) (gap-dependent)",
+    time: "O(n²) worst (n/2 gaps)",
     space: "O(1)",
     blurb:
       "A generalization of insertion sort. Instead of only comparing neighbours, it compares elements a fixed gap h apart, insertion-sorting each of those interleaved sub-sequences. The gap shrinks on each pass (here, halved every time) down to 1, so early passes move far-out-of-place elements long distances quickly, leaving little work for the final gap-1 pass.",

@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import { ALGO_LIST } from "@/lib/sorting";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Sorting Algorithms — AlgoThrive",
+  description:
+    "Watch 12 sorting algorithms, from bubble and insertion to merge, quick and heap sort, compare and swap bar by bar, with code in C++, Java and Python.",
+  path: "/sorting",
+});
 
 export default function SortingPage() {
   return (

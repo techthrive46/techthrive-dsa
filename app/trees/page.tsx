@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 import { TREE_OP_LIST } from "@/lib/trees";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Trees — AlgoThrive",
   description:
     "Insert, delete, traverse, and rebalance a binary search tree, one comparison at a time.",
-};
+  path: "/trees",
+});
 
 export default function TreesPage() {
   return (

@@ -1,4 +1,7 @@
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
+import { AlgorithmGuide } from "@/components/AlgorithmGuide";
+import { SORTING_GUIDES } from "@/lib/guides/sorting";
 import { ALGOS, ALGO_LIST, type AlgoKey } from "@/lib/sorting";
 import { SortingVisualizer } from "@/components/SortingVisualizer";
 
@@ -18,10 +21,11 @@ export async function generateMetadata({ params }: PageProps) {
   const { algorithm: slug } = await params;
   if (!isAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = ALGOS[slug];
-  return {
+  return pageMetadata({
     title: `${algo.name} — AlgoThrive`,
-    description: algo.blurb,
-  };
+    description: SORTING_GUIDES[slug].summary,
+    path: `/sorting/${slug}`,
+  });
 }
 
 export default async function SortingAlgorithmPage({ params }: PageProps) {
@@ -31,5 +35,10 @@ export default async function SortingAlgorithmPage({ params }: PageProps) {
     notFound();
   }
 
-  return <SortingVisualizer algoKey={slug} />;
+  return (
+    <main className="flex flex-1 flex-col">
+      <SortingVisualizer algoKey={slug} />
+      <AlgorithmGuide name={ALGOS[slug].name} guide={SORTING_GUIDES[slug]} />
+    </main>
+  );
 }

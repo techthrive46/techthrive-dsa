@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useUrlSync } from "@/hooks/useUrlSync";
 import { ShareLinkButton } from "@/components/ShareLinkButton";
+import { ReportStepButton } from "@/components/FeedbackLink";
 import Link from "next/link";
 import {
   STRUCTURES,
@@ -18,6 +19,8 @@ import { FrameCaption } from "@/components/StepNarration";
 import { PseudocodePanel } from "@/components/PseudocodePanel";
 import { StackQueueControls } from "@/components/StackQueueControls";
 import { AlgorithmInfoCard } from "@/components/AlgorithmInfoCard";
+import { TutorPanel } from "@/components/tutor/TutorPanel";
+import { scriptInput } from "@/lib/tutor/agent";
 import { STACKS_QUEUES_CODE } from "@/lib/code/stacksQueues";
 import { scriptFromParam } from "@/lib/inputs";
 
@@ -57,7 +60,7 @@ function StackQueueVisualizerInner({
   const isStack = structureKey === "stack";
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-1 flex-col gap-6 px-5 py-10">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
@@ -69,6 +72,11 @@ function StackQueueVisualizerInner({
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <h1 className="heading-slab text-3xl sm:text-4xl">{meta.name}</h1>
             <ShareLinkButton />
+            <ReportStepButton
+              step={player.currentIndex}
+              totalSteps={player.totalFrames}
+              caption={player.currentFrame.caption}
+            />
           </div>
         </div>
         <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
@@ -111,6 +119,28 @@ function StackQueueVisualizerInner({
         onSetScript={player.setScript}
       />
 
+      <TutorPanel
+        context={{
+          topic: "Stacks & Queues",
+          algorithmName: meta.name,
+          input: `operations: ${scriptToText(structureKey, player.script)}`,
+          pseudocode: meta.pseudocode,
+          code: STACKS_QUEUES_CODE[structureKey],
+          stepIndex: player.currentIndex,
+          totalSteps: player.totalFrames,
+          frame: frame,
+          previousCaption: player.frames[player.currentIndex - 1]?.caption,
+        }}
+        agent={{
+          frames: player.frames,
+          goTo: player.goTo,
+          play: player.play,
+          pause: player.pause,
+          setSpeed: player.setSpeed,
+          input: scriptInput(structureKey, player.setScript),
+        }}
+      />
+
       <AlgorithmInfoCard
         name={meta.name}
         blurb={meta.blurb}
@@ -121,7 +151,7 @@ function StackQueueVisualizerInner({
           { label: "Size", value: frame.elements.length },
         ]}
       />
-    </main>
+    </div>
   );
 }
 

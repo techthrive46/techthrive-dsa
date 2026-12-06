@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 import { Archivo, Caveat, JetBrains_Mono } from "next/font/google";
 import { SiteNav, SiteFooter } from "@/components/site-chrome";
 import "./globals.css";
@@ -20,14 +21,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AlgoThrive — Visual Data Structures & Algorithms for Students",
-  description:
-    "Learn DSA by watching it move. Play, pause and step through sorting, searching, trees and graphs on animated graph paper.",
-  openGraph: {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  ...pageMetadata({
     title: "AlgoThrive — Visual Data Structures & Algorithms for Students",
-    description:
-      "Learn DSA by watching it move. Play, pause and step through sorting, searching, trees and graphs on animated graph paper.",
-  },
+    description: SITE_DESCRIPTION,
+    path: "/",
+  }),
+};
+
+export const viewport: Viewport = {
+  themeColor: BRAND.paper,
 };
 
 export default function RootLayout({
