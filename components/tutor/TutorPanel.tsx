@@ -360,10 +360,10 @@ export function TutorPanel({ context, agent }: TutorPanelProps) {
           aria-haspopup="dialog"
           aria-expanded={false}
           aria-controls="ai-tutor-popup"
-          className="ink-lift fixed right-4 bottom-4 z-50 inline-flex items-center gap-2 rounded-full border border-foreground/80 bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-[4px_4px_0_0_var(--ink)]"
+          className="ink-lift fixed right-4 bottom-4 z-50 max-lg:bottom-36 max-lg:[body:has([data-quiz])_&]:hidden inline-flex items-center gap-2 rounded-full border border-foreground/80 bg-primary p-3.5 text-sm font-bold text-primary-foreground shadow-[4px_4px_0_0_var(--ink)] sm:px-5 sm:py-3"
         >
           <Sparkles className="size-4" />
-          Ask AI tutor
+          <span className="max-sm:sr-only">Ask AI tutor</span>
           {(busy || unread) && (
             <span
               role="status"
@@ -381,7 +381,7 @@ export function TutorPanel({ context, agent }: TutorPanelProps) {
           id="ai-tutor-popup"
           role="dialog"
           aria-label="AI tutor"
-          className="paper-sheet fixed inset-x-2 bottom-2 z-50 flex max-h-[65dvh] flex-col overflow-hidden rounded-xl shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-h-[min(40rem,calc(100dvh-2rem))] sm:w-[27rem]"
+          className="paper-sheet fixed inset-x-2 bottom-32 z-50 flex max-h-[55dvh] flex-col overflow-hidden rounded-xl shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-h-[min(40rem,calc(100dvh-2rem))] sm:w-[27rem]"
         >
           <header className="flex shrink-0 items-center gap-3 border-b border-dashed border-border px-4 py-3">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-background">
@@ -429,7 +429,7 @@ export function TutorPanel({ context, agent }: TutorPanelProps) {
                 {visible.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
                     Pause on any step and ask about it. I can also jump to steps, load inputs, switch
-                    the code language and replay the animation for you — it all happens on the page
+                    the code language and replay the animation for you. It all happens on the page
                     behind this window.
                   </p>
                 ) : (

@@ -96,40 +96,30 @@ function SearchVisualizerInner({
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      {/* Below `lg` these join the page column, where the code moves under the controls. */}
+      <div className="contents gap-6 lg:grid lg:grid-cols-[1.5fr_1fr]">
         <SearchCanvas frame={frame} pointerLabel={algo.pointerLabel} />
         <PseudocodePanel
           pseudocode={algo.pseudocode}
-          line={frame.line}
+          line={player.quiz.question ? -1 : frame.line}
           code={SEARCHING_CODE[algoKey]}
         />
       </div>
 
       <FrameCaption
         caption={frame.caption}
-        note={frame.note}
+        note={player.quiz.question ? "" : frame.note}
         frameIndex={player.currentIndex}
         totalFrames={player.totalFrames}
       />
 
       <PlaybackControls
-        isPlaying={player.isPlaying}
-        isAtEnd={player.isAtEnd}
-        currentIndex={player.currentIndex}
-        totalFrames={player.totalFrames}
-        speed={player.speed}
-        onPlay={player.play}
-        onPause={player.pause}
-        onStepForward={player.stepForward}
-        onStepBackward={player.stepBackward}
-        onReset={player.reset}
-        onSpeedChange={player.setSpeed}
-        onRandomize={player.randomize}
+        player={player}
         onSetArray={player.setArray}
         defaultArrayText={player.array.join(", ")}
         hint={
           algo.needsSorted
-            ? `3–16 integers between ${MIN_TARGET} and ${MAX_TARGET} — the array is sorted for you, because binary search needs ordered data.`
+            ? `3–16 integers between ${MIN_TARGET} and ${MAX_TARGET}. The array is sorted for you because binary search needs ordered data.`
             : `3–16 integers between ${MIN_TARGET} and ${MAX_TARGET}.`
         }
       >
@@ -153,7 +143,7 @@ function SearchVisualizerInner({
             className="w-24 rounded-md border border-border bg-card px-3 py-2 font-mono text-sm outline-none focus:border-primary"
           />
           <p className="text-sm text-muted-foreground">
-            Pick a value that is in the array — or one that isn&apos;t, to watch
+            Pick a value that is in the array, or one that isn&apos;t, to watch
             the search fail.
           </p>
         </div>
@@ -170,6 +160,7 @@ function SearchVisualizerInner({
           totalSteps: player.totalFrames,
           frame: frame,
           previousCaption: player.frames[player.currentIndex - 1]?.caption,
+          pendingQuestion: player.quiz.question?.prompt,
         }}
         agent={{
           frames: player.frames,

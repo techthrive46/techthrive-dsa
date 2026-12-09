@@ -5,6 +5,10 @@ import {
   ListTree,
   Binary,
   Layers,
+  Link2,
+  ArrowLeftRight,
+  Hash,
+  Network,
   ArrowRight,
   Play,
   Rewind,
@@ -16,7 +20,7 @@ const topics = [
   {
     icon: BarChart3,
     title: "Sorting",
-    desc: "Bubble, selection, insertion, merge, quick, heap, shell, counting, radix, bucket, cocktail, and gnome sort — bar by bar.",
+    desc: "Bubble, selection, insertion, merge, quick, heap, shell, counting, radix, bucket, cocktail, and gnome sort, bar by bar.",
     count: "12 algorithms",
     to: "/sorting" as const,
   },
@@ -28,11 +32,39 @@ const topics = [
     to: "/searching" as const,
   },
   {
+    icon: ArrowLeftRight,
+    title: "Two Pointers & Sliding Window",
+    desc: "Pair sum, remove duplicates, max sum of k, shortest subarray and longest substring without repeats.",
+    count: "5 problems",
+    to: "/two-pointers" as const,
+  },
+  {
+    icon: Hash,
+    title: "Hashing",
+    desc: "Hash functions, collisions, chaining and linear probing, plus Two Sum and counting with a map.",
+    count: "4 problems",
+    to: "/hashing" as const,
+  },
+  {
+    icon: Link2,
+    title: "Linked Lists",
+    desc: "Insert, delete, reverse and detect a cycle, arrow by arrow.",
+    count: "4 operations",
+    to: "/linked-lists" as const,
+  },
+  {
     icon: ListTree,
     title: "Trees",
     desc: "BST insert, delete, traversals and AVL rotations.",
     count: "6 operations",
     to: "/trees" as const,
+  },
+  {
+    icon: Network,
+    title: "Graphs",
+    desc: "BFS, DFS, Dijkstra and topological sort on graphs you type in yourself.",
+    count: "4 algorithms",
+    to: "/graphs" as const,
   },
   {
     icon: Binary,
@@ -54,7 +86,7 @@ const features = [
   {
     icon: Play,
     title: "You hold the remote",
-    desc: "Play, pause and scrub any algorithm like a video — no more static textbook diagrams.",
+    desc: "Play, pause and scrub any algorithm like a video. No more static textbook diagrams.",
   },
   {
     icon: Rewind,
@@ -80,7 +112,7 @@ export default function Index() {
             <span className="marker-underline">drawn on paper.</span>
           </h1>
           <p className="mt-5 max-w-lg text-base text-muted-foreground">
-            Every algorithm runs as an animation you control — hit play, pause anywhere,
+            Every algorithm runs as an animation you control. Hit play, pause anywhere,
             step backwards, and read the pseudocode line that&apos;s executing right now.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">

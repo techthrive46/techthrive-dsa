@@ -85,36 +85,26 @@ function StackQueueVisualizerInner({
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      {/* Below `lg` these join the page column, where the code moves under the controls. */}
+      <div className="contents gap-6 lg:grid lg:grid-cols-[1.5fr_1fr]">
         {isStack ? <StackCanvas frame={frame} /> : <QueueCanvas frame={frame} />}
         <PseudocodePanel
           pseudocode={meta.pseudocode}
-          line={frame.line}
+          line={player.quiz.question ? -1 : frame.line}
           code={STACKS_QUEUES_CODE[structureKey]}
         />
       </div>
 
       <FrameCaption
         caption={frame.caption}
-        note={frame.note}
+        note={player.quiz.question ? "" : frame.note}
         frameIndex={player.currentIndex}
         totalFrames={player.totalFrames}
       />
 
       <StackQueueControls
         structure={structureKey}
-        isPlaying={player.isPlaying}
-        isAtEnd={player.isAtEnd}
-        currentIndex={player.currentIndex}
-        totalFrames={player.totalFrames}
-        speed={player.speed}
-        onPlay={player.play}
-        onPause={player.pause}
-        onStepForward={player.stepForward}
-        onStepBackward={player.stepBackward}
-        onReset={player.reset}
-        onSpeedChange={player.setSpeed}
-        onRandomize={player.randomize}
+        player={player}
         script={player.script}
         onSetScript={player.setScript}
       />
@@ -130,6 +120,7 @@ function StackQueueVisualizerInner({
           totalSteps: player.totalFrames,
           frame: frame,
           previousCaption: player.frames[player.currentIndex - 1]?.caption,
+          pendingQuestion: player.quiz.question?.prompt,
         }}
         agent={{
           frames: player.frames,

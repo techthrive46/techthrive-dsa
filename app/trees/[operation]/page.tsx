@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isTreeOpKey(slug)) return { title: "Operation not found" };
   const op = TREE_OPS[slug];
   return pageMetadata({
-    title: `${op.name} — AlgoThrive`,
+    title: `${op.name} | AlgoThrive`,
     description: TREE_GUIDES[slug].summary,
     path: `/trees/${slug}`,
   });

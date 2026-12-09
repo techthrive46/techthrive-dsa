@@ -13,7 +13,7 @@ export function QueueCanvas({ frame }: { frame: Frame }) {
           queue
         </p>
         <p className="script-note text-base text-primary sm:text-lg">
-          FIFO — first in, first out
+          FIFO: first in, first out
         </p>
       </div>
 

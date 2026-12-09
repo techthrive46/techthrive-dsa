@@ -17,11 +17,11 @@ function setupError(e: unknown): string {
   if (!(e instanceof GeminiError)) return "Something went wrong. Please try again.";
   switch (e.kind) {
     case "invalid-key":
-      return "Google says this key isn't valid. Copy it again from AI Studio — the whole key, no spaces.";
+      return "Google says this key isn't valid. Copy it again from AI Studio, the whole key with no spaces.";
     case "permission":
       return "This key isn't allowed to use the Gemini API. Create the key in Google AI Studio (link above).";
     case "quota":
-      return "The key works, but Gemini's free limit is used up right now. Try again in a minute — daily limits reset at midnight US Pacific time (early afternoon in India).";
+      return "The key works, but Gemini's free limit is used up right now. Try again in a minute. Daily limits reset at midnight US Pacific time (early afternoon in India).";
     case "network":
       return e.message;
     default:
@@ -72,7 +72,7 @@ export function TutorSetup({ onConnected, reason, onCancel }: TutorSetupProps) {
           </p>
           <p className="mt-2 text-sm font-bold">“Why did 9 and 4 swap here?”</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Bubble Sort compares neighbours. At this step a[2] = 9 and a[3] = 4 — since 9 &gt; 4
+            Bubble Sort compares neighbours. At this step a[2] = 9 and a[3] = 4. Since 9 &gt; 4
             they&apos;re in the wrong order, so they swap, moving the bigger value one place
             closer to the end.
           </p>
@@ -158,7 +158,7 @@ export function TutorSetup({ onConnected, reason, onCancel }: TutorSetupProps) {
       <div className="flex gap-2 border-t border-dashed border-border pt-4 text-xs text-muted-foreground">
         <Lock className="mt-0.5 size-3.5 shrink-0" />
         <p>
-          Your key is saved only in this browser and sent only to Google — AlgoThrive has no
+          Your key is saved only in this browser and sent only to Google. AlgoThrive has no
           server that sees it. Free keys have daily limits; leave billing off so you&apos;re never
           charged. On the free tier Google may use prompts to improve its products, so ask about
           algorithms, not personal details.

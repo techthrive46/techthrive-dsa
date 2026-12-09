@@ -19,11 +19,17 @@ Every visualizer runs as an animation you control: play, pause, step forward and
 | --- | --- |
 | **Sorting** | Bubble, Selection, Insertion, Merge, Quick, Heap, Shell, Counting, Radix, Bucket, Cocktail, Gnome. Merge and Quick Sort animate as recursion trees. |
 | **Searching** | Linear, Binary, Jump, Interpolation, Exponential, Ternary, with a movable pointer, a shrinking `lo…hi` window and a target you choose. |
+| **Two Pointers & Sliding Window** | Pair with target sum, remove duplicates, max sum of k in a row, shortest subarray with sum ≥ target, longest substring without repeats. |
+| **Hashing** | Separate chaining, linear probing, Two Sum with a hash map, most frequent element. |
+| **Linked Lists** | Insert, delete, reverse, and cycle detection with slow and fast pointers. |
 | **Trees** | BST insert, delete, in/pre/post-order traversals, AVL rotations. |
+| **Graphs** | BFS, DFS, Dijkstra's shortest path and topological sort (Kahn's algorithm), on edges you type in. |
 | **Recursion** | Factorial, GCD, Fibonacci, Tower of Hanoi, shown as a call stack and a call tree. |
 | **Stacks & Queues** | Push / pop and enqueue / dequeue from a script of operations you write. |
 
-Pathfinding (BFS, DFS, Dijkstra, A\*) is on the roadmap.
+### Predict mode
+
+The **Predict** button next to the step slider turns any run into a quiz: playback stops before key steps (at most 10 per run) and asks what happens next, hiding the note and highlighted code line that would give it away. Questions are worked out from the frames in [`lib/predict.ts`](lib/predict.ts).
 
 ### Code tabs
 
@@ -47,6 +53,10 @@ Each visualizer writes its input into the URL, and **Copy link** copies it, so a
 | --- | --- |
 | Sorting | `?arr=8,3,11,6` |
 | Searching | `?arr=2,4,6,9&target=6` |
+| Linked Lists | `?values=12,25,40&args=33,2` |
+| Two Pointers | `?values=2,3,5,7&args=10` or `?values=abcabcbb` |
+| Hashing | `?values=15,11,27&args=7` |
+| Graphs | `?edges=A-B,A-C,B-D&start=A` (`A-B:4` for weights, `A>B` for arrows) |
 | Trees | `?values=50,30,70&target=40` |
 | Recursion | `?args=48,18` |
 | Stacks & Queues | `?ops=push+5,push+3,pop` |
@@ -91,6 +101,11 @@ The tests in `tests/` check that every visualizer tells the truth, on hand-picke
 - **Trees:** the tree stays a valid BST in every frame, insert/delete/traversals match a reference BST, and AVL rotations never corrupt links.
 - **Recursion:** results are correct, and Tower of Hanoi makes only legal moves, 2ⁿ − 1 of them.
 - **Stacks & Queues:** results match a plain array.
+- **Linked Lists:** results match a plain array, no node is lost mid-insert, and a cycle is found exactly when there is one.
+- **Two Pointers & Sliding Window:** every answer matches a brute-force check over all pairs, windows or substrings.
+- **Hashing:** chaining and probing tables match a plain implementation, and Two Sum and counting match direct counts.
+- **Graphs:** BFS distances, DFS order, Dijkstra's distances (checked against Bellman-Ford) and topological order (checked against a DFS cycle test).
+- **Predict mode:** every page asks at least one question, and the right answer is always among the options.
 - **Inputs:** input and shared-link parsing.
 - **Code tabs:** the C++/Java/Python line tags point at real pseudocode lines, and every step the animation shows highlights some code.
 

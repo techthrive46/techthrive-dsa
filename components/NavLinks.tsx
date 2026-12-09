@@ -6,7 +6,11 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/sorting", label: "Sorting" },
   { href: "/searching", label: "Searching" },
+  { href: "/two-pointers", label: "Two Pointers" },
+  { href: "/hashing", label: "Hashing" },
+  { href: "/linked-lists", label: "Linked Lists" },
   { href: "/trees", label: "Trees" },
+  { href: "/graphs", label: "Graphs" },
   { href: "/recursion", label: "Recursion" },
   { href: "/stacks-queues", label: "Stacks & Queues" },
 ] as const;

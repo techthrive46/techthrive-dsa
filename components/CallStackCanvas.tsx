@@ -25,7 +25,7 @@ export function CallStackCanvas({ stack }: { stack: CallFrame[] }) {
               exit={{ opacity: 0 }}
               className="text-sm text-muted-foreground"
             >
-              stack is empty — nothing left to unwind
+              stack is empty, nothing left to unwind
             </motion.p>
           ) : (
             stack.map((frame) => (

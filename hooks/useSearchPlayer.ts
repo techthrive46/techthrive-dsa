@@ -10,6 +10,7 @@ import {
   MIN_TARGET,
   type SearchAlgoKey,
 } from "@/lib/searching";
+import { pickQuestions, searchQuestion } from "@/lib/predict";
 import { useFramePlayer } from "@/hooks/useFramePlayer";
 
 const DEFAULTS: Record<SearchAlgoKey, { array: number[]; target: number }> = {
@@ -35,7 +36,8 @@ export function useSearchPlayer({ algo, initialArray, initialTarget }: UseSearch
     () => buildSearchFrames(array, target, algo),
     [array, target, algo],
   );
-  const player = useFramePlayer(frames);
+  const questions = useMemo(() => pickQuestions(frames, searchQuestion(algo)), [frames, algo]);
+  const player = useFramePlayer(frames, questions);
   const { reset } = player;
 
   const setArray = useCallback(

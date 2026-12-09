@@ -98,8 +98,9 @@ function SortingVisualizerInner({
         </div>
       </header>
 
+      {/* Below `lg` these join the page column, where the code moves under the controls. */}
       <div
-        className={`grid gap-6 ${tree ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1.5fr_1fr]"}`}
+        className={`contents gap-6 lg:grid ${tree ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1.5fr_1fr]"}`}
       >
         {tree?.kind === "merge" ? (
           <MergeTreeCanvas tree={tree} />
@@ -110,31 +111,20 @@ function SortingVisualizerInner({
         )}
         <PseudocodePanel
           pseudocode={algo.pseudocode}
-          line={player.currentFrame.line}
+          line={player.quiz.question ? -1 : player.currentFrame.line}
           code={SORTING_CODE[algoKey]}
         />
       </div>
 
       <FrameCaption
         caption={player.currentFrame.caption}
-        note={player.currentFrame.note}
+        note={player.quiz.question ? "" : player.currentFrame.note}
         frameIndex={player.currentIndex}
         totalFrames={player.totalFrames}
       />
 
       <PlaybackControls
-        isPlaying={player.isPlaying}
-        isAtEnd={player.isAtEnd}
-        currentIndex={player.currentIndex}
-        totalFrames={player.totalFrames}
-        speed={player.speed}
-        onPlay={player.play}
-        onPause={player.pause}
-        onStepForward={player.stepForward}
-        onStepBackward={player.stepBackward}
-        onReset={player.reset}
-        onSpeedChange={player.setSpeed}
-        onRandomize={player.randomize}
+        player={player}
         onSetArray={player.setArray}
         defaultArrayText={player.array.join(", ")}
       />
@@ -150,6 +140,7 @@ function SortingVisualizerInner({
           totalSteps: player.totalFrames,
           frame: player.currentFrame,
           previousCaption: player.frames[player.currentIndex - 1]?.caption,
+          pendingQuestion: player.quiz.question?.prompt,
         }}
         agent={{
           frames: player.frames,

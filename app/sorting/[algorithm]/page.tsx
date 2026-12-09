@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = ALGOS[slug];
   return pageMetadata({
-    title: `${algo.name} — AlgoThrive`,
+    title: `${algo.name} | AlgoThrive`,
     description: SORTING_GUIDES[slug].summary,
     path: `/sorting/${slug}`,
   });

@@ -19,7 +19,7 @@ export function AlgorithmInfoCard({
   stats,
 }: AlgorithmInfoCardProps) {
   return (
-    <aside className="paper-sheet rounded-xl p-5">
+    <aside className="paper-sheet rounded-xl p-5 max-lg:order-1">
       <h3 className="heading-slab text-lg">{name}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{blurb}</p>
 

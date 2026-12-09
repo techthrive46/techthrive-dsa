@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { TREE_OP_LIST } from "@/lib/trees";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Trees — AlgoThrive",
+  title: "Trees | AlgoThrive",
   description:
     "Insert, delete, traverse, and rebalance a binary search tree, one comparison at a time.",
   path: "/trees",
@@ -23,7 +23,7 @@ export default function TreesPage() {
       <h1 className="heading-slab mt-3 text-4xl sm:text-5xl">Trees</h1>
       <p className="mt-3 max-w-xl text-muted-foreground">
         Pick an operation to watch a binary search tree grow, shrink,
-        traverse, or rebalance — with pseudocode highlighting the line
+        traverse, or rebalance, with pseudocode highlighting the line
         that&apos;s executing right now.
       </p>
 

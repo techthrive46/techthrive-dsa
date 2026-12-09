@@ -53,6 +53,8 @@ export type StepContext = {
   totalSteps: number;
   frame: { caption: string; note: string; line: number };
   previousCaption?: string;
+  /** Set in predict mode while the student is deciding what happens next. */
+  pendingQuestion?: string;
 };
 
 /** Collapses `{ id, value }` items to their value so the JSON stays readable. */
@@ -80,7 +82,7 @@ export function compactState(frame: object): string {
 export function stepContextText(ctx: StepContext, codeTab: CodeTab): string {
   const lines: string[] = [
     "## What's on screen",
-    `Topic: ${ctx.topic} — ${ctx.algorithmName}`,
+    `Topic: ${ctx.topic}: ${ctx.algorithmName}`,
     `Input: ${ctx.input}`,
     `Step ${ctx.stepIndex + 1} of ${ctx.totalSteps}`,
   ];
@@ -100,6 +102,13 @@ export function stepContextText(ctx: StepContext, codeTab: CodeTab): string {
     if (running.length) {
       lines.push("", `The student is viewing ${label}. Highlighted lines running now:`, ...running);
     }
+  }
+
+  if (ctx.pendingQuestion) {
+    lines.push(
+      "",
+      `The student is being quizzed: "${ctx.pendingQuestion}" Give a hint if asked, but don't reveal the answer or move the animation forward.`,
+    );
   }
 
   lines.push("", "State (JSON):", compactState(ctx.frame));

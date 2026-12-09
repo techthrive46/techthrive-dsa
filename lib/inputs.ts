@@ -21,6 +21,9 @@ export const TREE_LIMITS: IntListLimits = {
   unique: true,
 };
 
+/** Limits for linked list values. */
+export const LIST_LIMITS: IntListLimits = { minSize: 2, maxSize: 8, minValue: 1, maxValue: 99 };
+
 export type IntListResult = { ok: true; values: number[] } | { ok: false; error: string };
 
 export function parseIntList(input: string, limits: IntListLimits): IntListResult {
@@ -42,7 +45,7 @@ export function parseIntList(input: string, limits: IntListLimits): IntListResul
       return { ok: false, error: `Values must be integers from ${minValue} to ${maxValue}.` };
     }
     if (unique && seen.has(n)) {
-      return { ok: false, error: `"${n}" is repeated — BST values must be unique.` };
+      return { ok: false, error: `"${n}" is repeated. BST values must be unique.` };
     }
     seen.add(n);
     values.push(n);
