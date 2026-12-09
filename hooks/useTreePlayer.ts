@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { TREE_OPS, buildTreeFrames, type TreeOpKey } from "@/lib/trees";
+import { pickQuestions, treeQuestion } from "@/lib/predict";
 import { useFramePlayer } from "@/hooks/useFramePlayer";
 
 function randomUniqueValues(count: number, min: number, max: number): number[] {
@@ -30,7 +31,8 @@ export function useTreePlayer({ op, initialValues, initialTarget }: UseTreePlaye
     () => buildTreeFrames(op, values, meta.needsTarget ? target : null),
     [op, values, target, meta.needsTarget],
   );
-  const player = useFramePlayer(frames);
+  const questions = useMemo(() => pickQuestions(frames, treeQuestion(op)), [frames, op]);
+  const player = useFramePlayer(frames, questions);
   const { reset } = player;
 
   const apply = useCallback(

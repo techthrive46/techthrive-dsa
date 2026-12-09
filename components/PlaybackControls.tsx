@@ -1,22 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { Pause, Play, Shuffle, SkipBack, SkipForward, RotateCcw } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { TransportControls, type TransportPlayer } from "@/components/TransportControls";
 import { ARRAY_LIMITS, parseIntList } from "@/lib/inputs";
 
 type PlaybackControlsProps = {
-  isPlaying: boolean;
-  isAtEnd: boolean;
-  currentIndex: number;
-  totalFrames: number;
-  speed: number;
-  onPlay: () => void;
-  onPause: () => void;
-  onStepForward: () => void;
-  onStepBackward: () => void;
-  onReset: () => void;
-  onSpeedChange: (speed: number) => void;
-  onRandomize: () => void;
+  player: TransportPlayer;
   onSetArray: (array: number[]) => void;
   defaultArrayText?: string;
   /** Extra controls (e.g. a search target) shown under the custom array row. */
@@ -28,30 +17,20 @@ const { minSize: MIN_SIZE, maxSize: MAX_SIZE, minValue: MIN_VALUE, maxValue: MAX
   ARRAY_LIMITS;
 
 export function PlaybackControls({
-  isPlaying,
-  isAtEnd,
-  currentIndex,
-  totalFrames,
-  speed,
-  onPlay,
-  onPause,
-  onStepForward,
-  onStepBackward,
-  onReset,
-  onSpeedChange,
-  onRandomize,
+  player,
   onSetArray,
   defaultArrayText = "8, 3, 11, 6, 1, 9, 4, 7",
   children,
   hint,
 }: PlaybackControlsProps) {
-  const [customInput, setCustomInput] = useState(defaultArrayText);
-  const [error, setError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  // Tied to the array it was raised on, so loading another array clears it.
+  const [error, setError] = useState<{ arrayText: string; message: string } | null>(null);
 
   const handleApplyCustom = () => {
-    const result = parseIntList(customInput, ARRAY_LIMITS);
+    const result = parseIntList(inputRef.current?.value ?? "", ARRAY_LIMITS);
     if (!result.ok) {
-      setError(result.error);
+      setError({ arrayText: defaultArrayText, message: result.error });
       return;
     }
     setError(null);
@@ -59,115 +38,44 @@ export function PlaybackControls({
   };
 
   return (
-    <div className="paper-sheet space-y-4 rounded-xl p-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={isPlaying ? onPause : onPlay}
-          className="ink-lift inline-flex items-center gap-2 rounded-md border border-foreground/80 bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-[4px_4px_0_0_var(--ink)]"
-        >
-          {isPlaying ? (
-            <>
-              <Pause className="size-4" /> Pause
-            </>
-          ) : (
-            <>
-              <Play className="size-4" /> {isAtEnd ? "Replay" : "Play"}
-            </>
-          )}
-        </button>
+    <>
+      <TransportControls player={player} />
 
-        <button
-          type="button"
-          onClick={onStepBackward}
-          disabled={currentIndex === 0}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-bold transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <SkipBack className="size-4" /> Back
-        </button>
-
-        <button
-          type="button"
-          onClick={onStepForward}
-          disabled={isAtEnd}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-bold transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <SkipForward className="size-4" /> Forward
-        </button>
-
-        <button
-          type="button"
-          onClick={onReset}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-bold transition-colors hover:bg-accent"
-        >
-          <RotateCcw className="size-4" /> Reset
-        </button>
-
-        <button
-          type="button"
-          onClick={onRandomize}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-bold transition-colors hover:bg-accent"
-        >
-          <Shuffle className="size-4" /> Randomize
-        </button>
-
-        <div className="ml-auto flex min-w-[180px] flex-1 items-center gap-3 sm:max-w-xs">
-          <label htmlFor="speed" className="shrink-0 text-sm font-bold text-muted-foreground">
-            Speed
+      <div className="paper-sheet space-y-4 rounded-xl p-5 max-lg:order-1">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <label htmlFor="custom-array" className="shrink-0 text-sm font-bold text-muted-foreground">
+            Custom array
           </label>
           <input
-            id="speed"
-            type="range"
-            min={1}
-            max={10}
-            value={speed}
-            onChange={(e) => onSpeedChange(Number(e.target.value))}
-            className="w-full accent-primary"
+            // Remount when the array changes (Randomize, AI tutor) so the box shows the new one.
+            key={defaultArrayText}
+            ref={inputRef}
+            id="custom-array"
+            type="text"
+            defaultValue={defaultArrayText}
+            onChange={() => setError(null)}
+            placeholder="e.g. 8, 3, 11, 6, 1"
+            className="flex-1 rounded-md border border-border bg-card px-3 py-2 font-mono text-sm outline-none focus:border-primary"
           />
-          <span className="w-6 text-right font-mono text-sm font-bold">{speed}</span>
+          <button
+            type="button"
+            onClick={handleApplyCustom}
+            className="inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-bold transition-colors hover:bg-accent"
+          >
+            Apply
+          </button>
         </div>
+        {error?.arrayText === defaultArrayText ? (
+          <p className="text-sm font-bold text-destructive">{error.message}</p>
+        ) : null}
+
+        {children}
+
+        <p className="font-mono text-xs text-muted-foreground">
+          {hint ??
+            `${MIN_SIZE}–${MAX_SIZE} integers between ${MIN_VALUE} and ${MAX_VALUE}.`}
+        </p>
       </div>
-
-      <div className="h-1.5 overflow-hidden rounded-full border border-border bg-background/60">
-        <div
-          className="h-full rounded-full bg-primary transition-all duration-200"
-          style={{
-            width: `${totalFrames > 1 ? (currentIndex / (totalFrames - 1)) * 100 : 0}%`,
-          }}
-        />
-      </div>
-
-      <div className="flex flex-col gap-2 border-t border-dashed border-border pt-4 sm:flex-row sm:items-center">
-        <label htmlFor="custom-array" className="shrink-0 text-sm font-bold text-muted-foreground">
-          Custom array
-        </label>
-        <input
-          id="custom-array"
-          type="text"
-          value={customInput}
-          onChange={(e) => {
-            setCustomInput(e.target.value);
-            setError(null);
-          }}
-          placeholder="e.g. 8, 3, 11, 6, 1"
-          className="flex-1 rounded-md border border-border bg-card px-3 py-2 font-mono text-sm outline-none focus:border-primary"
-        />
-        <button
-          type="button"
-          onClick={handleApplyCustom}
-          className="inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-bold transition-colors hover:bg-accent"
-        >
-          Apply
-        </button>
-      </div>
-      {error ? <p className="text-sm font-bold text-destructive">{error}</p> : null}
-
-      {children}
-
-      <p className="font-mono text-xs text-muted-foreground">
-        {hint ??
-          `${MIN_SIZE}–${MAX_SIZE} integers between ${MIN_VALUE} and ${MAX_VALUE}.`}
-      </p>
-    </div>
+    </>
   );
 }

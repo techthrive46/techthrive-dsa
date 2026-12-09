@@ -46,7 +46,7 @@ export const SEARCH_ALGOS: Record<SearchAlgoKey, SearchAlgoMeta> = {
     time: "O(n)",
     space: "O(1)",
     blurb:
-      "The simplest search strategy: examine each element in sequence, from the first index to the last, and stop as soon as one equals the target. It makes no assumption about ordering, so it works on any array — but in the worst case (target absent, or last in the array) it must inspect every element.",
+      "The simplest search strategy: examine each element in sequence, from the first index to the last, and stop as soon as one equals the target. It makes no assumption about ordering, so it works on any array, but in the worst case (target absent, or last in the array) it must inspect every element.",
     needsSorted: false,
     pointerLabel: "i",
     pseudocode: [
@@ -63,7 +63,7 @@ export const SEARCH_ALGOS: Record<SearchAlgoKey, SearchAlgoMeta> = {
     time: "O(log n)",
     space: "O(1)",
     blurb:
-      "A divide-and-conquer search that requires a sorted array. It compares the target to the middle element of the current window: an exact match returns immediately, a smaller middle value discards the left half, and a larger one discards the right half. Halving the window every step is what gives it logarithmic time — the same shape as walking down a balanced binary search tree.",
+      "A divide-and-conquer search that requires a sorted array. It compares the target to the middle element of the current window: an exact match returns immediately, a smaller middle value discards the left half, and a larger one discards the right half. Halving the window every step is what gives it logarithmic time. It has the same shape as walking down a balanced binary search tree.",
     needsSorted: true,
     pointerLabel: "mid",
     pseudocode: [
@@ -105,7 +105,7 @@ export const SEARCH_ALGOS: Record<SearchAlgoKey, SearchAlgoMeta> = {
     time: "O(log log n) avg, O(n) worst",
     space: "O(1)",
     blurb:
-      "An improvement on binary search for sorted, numeric data. Rather than always probing the middle, it estimates where the target is likely to sit by linearly interpolating between the values at the two ends of the window — the way you'd flip straight to the 'M' section of a phone book instead of opening it in the middle. It's fastest when values are roughly uniformly distributed; on skewed data it degrades toward linear search.",
+      "An improvement on binary search for sorted, numeric data. Rather than always probing the middle, it estimates where the target is likely to sit by linearly interpolating between the values at the two ends of the window, the way you'd flip straight to the 'M' section of a phone book instead of opening it in the middle. It's fastest when values are roughly uniformly distributed; on skewed data it degrades toward linear search.",
     needsSorted: true,
     pointerLabel: "pos",
     pseudocode: [
@@ -125,7 +125,7 @@ export const SEARCH_ALGOS: Record<SearchAlgoKey, SearchAlgoMeta> = {
     time: "O(log n)",
     space: "O(1)",
     blurb:
-      "Also called galloping search. Designed for sorted arrays (including unbounded ones) where the target is likely near the front: it doubles a bound — 1, 2, 4, 8, … — until the value there meets or passes the target, which brackets the target inside a range at most twice the distance to its true position. A regular binary search over that small bracket then finds the exact index.",
+      "Also called galloping search. Designed for sorted arrays (including unbounded ones) where the target is likely near the front: it doubles a bound (1, 2, 4, 8, …) until the value there meets or passes the target, which brackets the target inside a range at most twice the distance to its true position. A regular binary search over that small bracket then finds the exact index.",
     needsSorted: true,
     pointerLabel: "bound",
     pseudocode: [
@@ -228,7 +228,7 @@ export function buildSearchFrames(
       push({
         checking: i,
         caption: `Is ${value} equal to ${target}?`,
-        note: hit ? "match!" : "no — step right",
+        note: hit ? "match!" : "no, step right",
         line: 2,
       });
       if (hit) {
@@ -283,7 +283,7 @@ export function buildSearchFrames(
         activeWindow = { lo, hi };
         push({
           checking: mid,
-          caption: `${value} < ${target} — drop the left half`,
+          caption: `${value} < ${target} , drop the left half`,
           note: `lo = ${lo}`,
           line: 5,
         });
@@ -293,7 +293,7 @@ export function buildSearchFrames(
         activeWindow = { lo, hi };
         push({
           checking: mid,
-          caption: `${value} > ${target} — drop the right half`,
+          caption: `${value} > ${target} , drop the right half`,
           note: `hi = ${hi}`,
           line: 6,
         });
@@ -435,7 +435,7 @@ export function buildSearchFrames(
         lo = pos + 1;
         push({
           checking: pos,
-          caption: `${a[pos]!.value} < ${target} — probe right of ${pos}`,
+          caption: `${a[pos]!.value} < ${target} , probe right of ${pos}`,
           note: `lo = ${lo}`,
           line: 5,
         });
@@ -444,7 +444,7 @@ export function buildSearchFrames(
         hi = pos - 1;
         push({
           checking: pos,
-          caption: `${a[pos]!.value} > ${target} — probe left of ${pos}`,
+          caption: `${a[pos]!.value} > ${target} , probe left of ${pos}`,
           note: `hi = ${hi}`,
           line: 6,
         });
@@ -604,7 +604,7 @@ export function buildSearchFrames(
         hi = mid1 - 1;
         push({
           checking: mid1,
-          caption: `${target} < ${a[mid1]!.value} — discard right 2/3`,
+          caption: `${target} < ${a[mid1]!.value} , discard right 2/3`,
           note: `new hi = ${hi}`,
           line: 6,
         });
@@ -613,7 +613,7 @@ export function buildSearchFrames(
         lo = mid2 + 1;
         push({
           checking: mid2,
-          caption: `${target} > ${a[mid2]!.value} — discard left 2/3`,
+          caption: `${target} > ${a[mid2]!.value} , discard left 2/3`,
           note: `new lo = ${lo}`,
           line: 7,
         });
@@ -623,7 +623,7 @@ export function buildSearchFrames(
         lo = mid1 + 1;
         hi = mid2 - 1;
         push({
-          caption: `${target} is between ${a[mid1]!.value} and ${a[mid2]!.value} — keep middle 1/3`,
+          caption: `${target} is between ${a[mid1]!.value} and ${a[mid2]!.value} , keep middle 1/3`,
           note: `lo = ${lo}, hi = ${hi}`,
           line: 8,
         });

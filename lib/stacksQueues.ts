@@ -67,7 +67,7 @@ export const STRUCTURES: Record<StructureKey, StructureMeta> = {
     space: "O(n)",
     order: "FIFO",
     blurb:
-      "A queue holds elements in First-In-First-Out order: whichever element has waited longest is the next one out. Enqueue adds to the back, dequeue removes from the front — two different ends, so nothing needs to shift out of the way. Print spoolers, task schedulers, and breadth-first search all rely on this ordering.",
+      "A queue holds elements in First-In-First-Out order: whichever element has waited longest is the next one out. Enqueue adds to the back, dequeue removes from the front. Those are two different ends, so nothing needs to shift out of the way. Print spoolers, task schedulers, and breadth-first search all rely on this ordering.",
     pseudocode: [
       "enqueue(x)",
       "  a[back] = x; back++",

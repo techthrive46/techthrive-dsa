@@ -13,7 +13,7 @@ export function StackCanvas({ frame }: { frame: Frame }) {
           stack
         </p>
         <p className="script-note text-base text-primary sm:text-lg">
-          LIFO — last in, first out
+          LIFO: last in, first out
         </p>
       </div>
 

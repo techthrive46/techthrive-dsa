@@ -8,6 +8,7 @@ import {
   type Operation,
   type StructureKey,
 } from "@/lib/stacksQueues";
+import { pickQuestions, structureQuestion } from "@/lib/predict";
 import { useFramePlayer } from "@/hooks/useFramePlayer";
 
 type UseStackQueuePlayerOptions = {
@@ -22,7 +23,8 @@ export function useStackQueuePlayer({ structure, initialScript }: UseStackQueueP
     () => buildStructureFrames(structure, script),
     [structure, script],
   );
-  const player = useFramePlayer(frames);
+  const questions = useMemo(() => pickQuestions(frames, structureQuestion), [frames]);
+  const player = useFramePlayer(frames, questions);
   const { reset } = player;
 
   const setScript = useCallback(

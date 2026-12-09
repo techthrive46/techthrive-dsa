@@ -46,7 +46,7 @@ export default function GlobalError({
           textAlign: "center",
         }}
       >
-        <title>Something went wrong — AlgoThrive</title>
+        <title>Something went wrong | AlgoThrive</title>
         <main>
           <h1 style={{ fontSize: 32, margin: 0 }}>AlgoThrive hit a bug</h1>
           <p style={{ color: BRAND.muted, maxWidth: 420, margin: "12px auto 28px" }}>

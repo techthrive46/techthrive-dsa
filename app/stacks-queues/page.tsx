@@ -5,9 +5,9 @@ import { ArrowRight } from "lucide-react";
 import { STRUCTURE_LIST } from "@/lib/stacksQueues";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Stacks & Queues — AlgoThrive",
+  title: "Stacks & Queues | AlgoThrive",
   description:
-    "Push, pop, enqueue and dequeue — watch LIFO and FIFO order play out operation by operation.",
+    "Push, pop, enqueue and dequeue. Watch LIFO and FIFO order play out operation by operation.",
   path: "/stacks-queues",
 });
 
@@ -23,7 +23,7 @@ export default function StacksQueuesPage() {
       <h1 className="heading-slab mt-3 text-4xl sm:text-5xl">Stacks &amp; Queues</h1>
       <p className="mt-3 max-w-xl text-muted-foreground">
         Two of the simplest data structures, and two opposite disciplines for
-        removing what you added — watch LIFO and FIFO order play out
+        removing what you added. Watch LIFO and FIFO order play out
         operation by operation.
       </p>
 

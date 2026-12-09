@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isStructureKey(slug)) return { title: "Structure not found" };
   const meta = STRUCTURES[slug];
   return pageMetadata({
-    title: `${meta.name} — AlgoThrive`,
+    title: `${meta.name} | AlgoThrive`,
     description: STACKS_QUEUES_GUIDES[slug].summary,
     path: `/stacks-queues/${slug}`,
   });

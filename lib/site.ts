@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const SITE_NAME = "AlgoThrive";
 
 export const SITE_DESCRIPTION =
-  "Learn DSA by watching it move. Play, pause and step through sorting, searching, trees, recursion, stacks and queues on animated graph paper.";
+  "Learn DSA by watching it move. Play, pause and step through sorting, searching, two pointers, hashing, linked lists, trees, graphs, recursion, stacks and queues on animated graph paper.";
 
 /** The live site. */
 export const PRODUCTION_URL = "https://algo.arsthrive.com";

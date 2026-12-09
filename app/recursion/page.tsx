@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { RECURSION_ALGO_LIST } from "@/lib/recursion";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Recursion — AlgoThrive",
+  title: "Recursion | AlgoThrive",
   description:
     "Watch the call stack grow and shrink, and see the recursion tree branch out, frame by frame.",
   path: "/recursion",
@@ -23,7 +23,7 @@ export default function RecursionPage() {
       <h1 className="heading-slab mt-3 text-4xl sm:text-5xl">Recursion</h1>
       <p className="mt-3 max-w-xl text-muted-foreground">
         Watch the call stack grow and shrink, and see the recursion tree
-        branch out — with pseudocode highlighting the line that&apos;s
+        branch out, with pseudocode highlighting the line that&apos;s
         executing right now.
       </p>
 

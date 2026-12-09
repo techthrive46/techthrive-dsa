@@ -138,7 +138,7 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
     time: "O(n²)",
     space: "O(1)",
     blurb:
-      "A comparison sort that builds the final sorted array one element at a time. It takes each element from the unsorted part and inserts it into its correct position within the already-sorted prefix, shifting larger elements right to make room — the same way you'd sort playing cards in your hand.",
+      "A comparison sort that builds the final sorted array one element at a time. It takes each element from the unsorted part and inserts it into its correct position within the already-sorted prefix, shifting larger elements right to make room, the same way you'd sort playing cards in your hand.",
     stable: true,
     inPlace: true,
     pseudocode: [
@@ -174,7 +174,7 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
     time: "O(n log n) avg, O(n²) worst",
     space: "O(log n)",
     blurb:
-      "A divide-and-conquer comparison sort. It chooses a pivot element and partitions the array so everything smaller than the pivot ends up on its left and everything larger ends up on its right, placing the pivot at its final sorted index. It then recurses on the two partitions independently — the pivot never needs to move again.",
+      "A divide-and-conquer comparison sort. It chooses a pivot element and partitions the array so everything smaller than the pivot ends up on its left and everything larger ends up on its right, placing the pivot at its final sorted index. It then recurses on the two partitions independently. The pivot never needs to move again.",
     stable: false,
     inPlace: true,
     pseudocode: [
@@ -233,7 +233,7 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
     time: "O(n + k)",
     space: "O(k)",
     blurb:
-      "A non-comparison integer sort. Instead of comparing elements, it counts how many times each distinct value (0 to k) occurs, then uses those counts to write every value directly into its final sorted position. Because it never compares elements, it beats the O(n log n) comparison-sort lower bound — at the cost of needing k to be small relative to n.",
+      "A non-comparison integer sort. Instead of comparing elements, it counts how many times each distinct value (0 to k) occurs, then uses those counts to write every value directly into its final sorted position. Because it never compares elements, it beats the O(n log n) comparison-sort lower bound, at the cost of needing k to be small relative to n.",
     stable: true,
     inPlace: false,
     pseudocode: [
@@ -249,7 +249,7 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
     time: "O(d · (n + b))",
     space: "O(n + b)",
     blurb:
-      "A non-comparison integer sort that processes digits rather than whole values. It repeatedly buckets elements by one digit at a time — least significant first — using a stable counting/bucket pass, and re-collects them after each pass. After d passes (d = number of digits in the largest value), the array is fully sorted.",
+      "A non-comparison integer sort that processes digits rather than whole values. It repeatedly buckets elements by one digit at a time (least significant first) using a stable counting/bucket pass, and re-collects them after each pass. After d passes (d = number of digits in the largest value), the array is fully sorted.",
     stable: true,
     inPlace: false,
     pseudocode: [
@@ -301,7 +301,7 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
     time: "O(n²)",
     space: "O(1)",
     blurb:
-      "A comparison sort resembling insertion sort but implemented with a single moving position instead of nested loops. It steps forward whenever the current pair is in order, and whenever it isn't, it swaps the pair and steps back one place — repeating the check — until the prefix behind it is locally sorted again.",
+      "A comparison sort resembling insertion sort but implemented with a single moving position instead of nested loops. It steps forward whenever the current pair is in order, and whenever it isn't, it swaps the pair and steps back one place, repeating the check, until the prefix behind it is locally sorted again.",
     stable: true,
     inPlace: true,
     pseudocode: [
@@ -446,7 +446,7 @@ export function buildFrames(input: number[], algo: AlgoKey): Frame[] {
         push({
           comparing: [j, j + 1],
           caption: `Compare ${x} and ${y}`,
-          note: x > y ? `${x} > ${y} — swap` : `${x} ≤ ${y} — no swap`,
+          note: x > y ? `${x} > ${y}, swap` : `${x} ≤ ${y}, no swap`,
           line: 2,
         });
         if (x > y) {
@@ -476,7 +476,7 @@ export function buildFrames(input: number[], algo: AlgoKey): Frame[] {
           minPointer: min,
           comparing: [min, j],
           caption: `Compare ${cur} with current min ${best}`,
-          note: cur < best ? `${cur} is smaller — new min` : "keep current min",
+          note: cur < best ? `${cur} is smaller, new min` : "keep current min",
           line: 3,
         });
         if (cur < best) min = j;
@@ -614,7 +614,7 @@ export function buildFrames(input: number[], algo: AlgoKey): Frame[] {
         }
         push({
           comparing: [lo + merged.length - 1],
-          caption: `Compare ${lv} and ${rv} — take ${fromLeft ? lv : rv}`,
+          caption: `Compare ${lv} and ${rv}, take ${fromLeft ? lv : rv}`,
           note: fromLeft ? "left half wins" : "right half wins",
           line: 4,
         });
@@ -686,7 +686,7 @@ export function buildFrames(input: number[], algo: AlgoKey): Frame[] {
           pivot: hi,
           comparing: [j],
           caption: `Compare ${cur} with pivot ${pivotVal}`,
-          note: cur < pivotVal ? "smaller — move left" : "larger — stay",
+          note: cur < pivotVal ? "smaller, move left" : "larger, stay",
           line: 3,
         });
         if (cur < pivotVal) {
@@ -1035,7 +1035,7 @@ export function buildFrames(input: number[], algo: AlgoKey): Frame[] {
         push({
           direction: "forward",
           comparing: [i, i + 1],
-          caption: `Forward pass (L->R): compare ${x} and ${y} — bubbling max right`,
+          caption: `Forward pass (L->R): compare ${x} and ${y}, bubbling max right`,
           note: x > y ? `${x} > ${y} → swap` : "in order",
           line: 4,
         });
@@ -1073,7 +1073,7 @@ export function buildFrames(input: number[], algo: AlgoKey): Frame[] {
         push({
           direction: "backward",
           comparing: [i, i + 1],
-          caption: `Backward pass (R->L): compare ${x} and ${y} — sinking min left`,
+          caption: `Backward pass (R->L): compare ${x} and ${y}, sinking min left`,
           note: x > y ? `${x} > ${y} → swap` : "in order",
           line: 7,
         });

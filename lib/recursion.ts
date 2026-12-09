@@ -28,7 +28,7 @@ export type Towers = {
   /** Disk sizes per peg, bottom to top (largest first). */
   pegs: Record<PegId, number[]>;
   totalDisks: number;
-  /** The disk mid-move this frame, if any — lets the canvas highlight the two pegs involved. */
+  /** The disk mid-move this frame, if any, so the canvas can highlight the two pegs involved. */
   move: { disk: number; from: PegId; to: PegId } | null;
 };
 
@@ -72,7 +72,7 @@ export const RECURSION_ALGOS: Record<RecursionAlgoKey, RecursionAlgoMeta> = {
     time: "O(n)",
     space: "O(n)",
     blurb:
-      "The textbook first example of recursion. n! is defined by a base case (0! = 1) and a recursive case (n! = n × (n-1)!). Each call pushes a new frame and waits for its single recursive child to return before it can multiply and hand its own result back down the stack — a straight chain n frames deep.",
+      "The textbook first example of recursion. n! is defined by a base case (0! = 1) and a recursive case (n! = n × (n-1)!). Each call pushes a new frame and waits for its single recursive child to return before it can multiply and hand its own result back down the stack. The result is a straight chain n frames deep.",
     hasTree: false,
     hasTowers: false,
     pseudocode: [
@@ -91,7 +91,7 @@ export const RECURSION_ALGOS: Record<RecursionAlgoKey, RecursionAlgoMeta> = {
     time: "O(log(min(a, b)))",
     space: "O(log(min(a, b)))",
     blurb:
-      "Computes the greatest common divisor with Euclid's algorithm: gcd(a, b) = gcd(b, a mod b), until b reaches 0 — at which point a is the answer. Each step's arguments shrink fast (by at least the golden ratio), so the call stack never gets deep even for large numbers.",
+      "Computes the greatest common divisor with Euclid's algorithm: gcd(a, b) = gcd(b, a mod b), until b reaches 0. At that point a is the answer. Each step's arguments shrink fast (by at least the golden ratio), so the call stack never gets deep even for large numbers.",
     hasTree: false,
     hasTowers: false,
     pseudocode: [
@@ -110,7 +110,7 @@ export const RECURSION_ALGOS: Record<RecursionAlgoKey, RecursionAlgoMeta> = {
     time: "O(2ⁿ)",
     space: "O(n)",
     blurb:
-      "The classic example of exponential recursion. fib(n) = fib(n-1) + fib(n-2) branches into two recursive calls every time, and because fib(n-2) gets fully recomputed inside both branches — nothing is remembered between calls — the same sub-calls repeat over and over. The recursion tree's size explodes exponentially with n, which is exactly why memoization exists.",
+      "The classic example of exponential recursion. fib(n) = fib(n-1) + fib(n-2) branches into two recursive calls every time, and because fib(n-2) gets fully recomputed inside both branches (nothing is remembered between calls), the same sub-calls repeat over and over. The recursion tree's size explodes exponentially with n, which is exactly why memoization exists.",
     hasTree: true,
     hasTowers: false,
     pseudocode: [

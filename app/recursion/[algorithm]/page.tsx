@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isRecursionAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = RECURSION_ALGOS[slug];
   return pageMetadata({
-    title: `${algo.name} — AlgoThrive`,
+    title: `${algo.name} | AlgoThrive`,
     description: RECURSION_GUIDES[slug].summary,
     path: `/recursion/${slug}`,
   });

@@ -61,7 +61,7 @@ export const TREE_OPS: Record<TreeOpKey, TreeOpMeta> = {
     time: "O(h)",
     space: "O(h)",
     blurb:
-      "Inserting into a binary search tree walks down from the root, going left whenever the new value is smaller and right whenever it's larger, until it falls off the tree — that empty spot is exactly where the new node belongs. Because each comparison eliminates one whole subtree, the walk is only as long as the tree is tall (h), not as long as it has nodes.",
+      "Inserting into a binary search tree walks down from the root, going left whenever the new value is smaller and right whenever it's larger, until it falls off the tree. That empty spot is exactly where the new node belongs. Because each comparison eliminates one whole subtree, the walk is only as long as the tree is tall (h), not as long as it has nodes.",
     pseudocode: [
       "insert(node, value)",
       "  if node is null: return new Node(value)",
@@ -80,7 +80,7 @@ export const TREE_OPS: Record<TreeOpKey, TreeOpMeta> = {
     time: "O(h)",
     space: "O(h)",
     blurb:
-      "Deleting from a binary search tree has three cases. A leaf is simply removed. A node with one child is spliced out and replaced by that child. A node with two children can't just disappear without breaking the ordering, so it borrows its in-order successor — the smallest value in its right subtree — copies that value into place, then deletes the (now duplicate, easier) successor instead.",
+      "Deleting from a binary search tree has three cases. A leaf is simply removed. A node with one child is spliced out and replaced by that child. A node with two children can't just disappear without breaking the ordering, so it borrows its in-order successor (the smallest value in its right subtree), copies that value into place, then deletes the (now duplicate, easier) successor instead.",
     pseudocode: [
       "delete(node, value)",
       "  if value < node.value: node.left = delete(node.left, value)",
@@ -100,7 +100,7 @@ export const TREE_OPS: Record<TreeOpKey, TreeOpMeta> = {
     time: "O(n)",
     space: "O(h)",
     blurb:
-      "Visits the left subtree, then the node itself, then the right subtree. On a binary search tree this always produces every value in sorted order — a free side effect of the BST ordering property, and the reason inorder is the traversal you reach for whenever you need sorted output.",
+      "Visits the left subtree, then the node itself, then the right subtree. On a binary search tree this always produces every value in sorted order. That's a free side effect of the BST ordering property, and the reason inorder is the traversal you reach for whenever you need sorted output.",
     pseudocode: [
       "inorder(node)",
       "  if node is null: return",
@@ -134,7 +134,7 @@ export const TREE_OPS: Record<TreeOpKey, TreeOpMeta> = {
     time: "O(n)",
     space: "O(h)",
     blurb:
-      "Visits both subtrees before the node itself, so every node is recorded only after everything beneath it. That makes postorder the natural traversal for anything that must finish with the children before touching the parent — freeing memory bottom-up, or evaluating an expression tree.",
+      "Visits both subtrees before the node itself, so every node is recorded only after everything beneath it. That makes postorder the natural traversal for anything that must finish with the children before touching the parent, like freeing memory bottom-up, or evaluating an expression tree.",
     pseudocode: [
       "postorder(node)",
       "  if node is null: return",
@@ -151,7 +151,7 @@ export const TREE_OPS: Record<TreeOpKey, TreeOpMeta> = {
     time: "O(1) per rotation",
     space: "O(1)",
     blurb:
-      "A plain BST can degrade into a straight chain if values arrive in sorted order, turning every operation into O(n). An AVL tree prevents that by tracking each node's balance factor (right subtree height minus left) and, the moment it drifts past 1 or -1, restoring balance with a rotation — a constant-time pointer rearrangement that shortens the tall side without breaking the BST ordering.",
+      "A plain BST can degrade into a straight chain if values arrive in sorted order, turning every operation into O(n). An AVL tree prevents that by tracking each node's balance factor (right subtree height minus left) and, the moment it drifts past 1 or -1, restoring balance with a rotation: a constant-time pointer rearrangement that shortens the tall side without breaking the BST ordering.",
     pseudocode: [
       "balance(node) = height(node.right) - height(node.left)",
       "if |balance| > 1: node is unbalanced",
@@ -238,7 +238,7 @@ export function buildTreeFrames(
       const id = `n${nextId++}`;
       nodes.set(id, { id, value: target, left: null, right: null, status: "inserted", valueId: id });
       rootId = id;
-      push({ caption: `Insert ${target}`, note: "tree was empty — becomes the root", line: 1 });
+      push({ caption: `Insert ${target}`, note: "tree was empty, so it becomes the root", line: 1 });
     } else {
       let curId: string | null = rootId;
       let placed = false;
@@ -250,9 +250,9 @@ export function buildTreeFrames(
           caption: `Compare ${target} with ${cur.value}`,
           note:
             target < cur.value
-              ? "smaller — go left"
+              ? "smaller, go left"
               : target > cur.value
-                ? "larger — go right"
+                ? "larger, go right"
                 : "already in the tree",
           line: target === cur.value ? 2 : target < cur.value ? 3 : 4,
         });
@@ -292,7 +292,7 @@ export function buildTreeFrames(
 
   if (op === "delete" && target !== null) {
     // Walks the left spine of a subtree to find + splice out the in-order successor,
-    // returning its value/token identity along with the subtree's new root — deleting
+    // returning its value/token identity along with the subtree's new root. Deleting
     // the old node and updating the target in the same step is what lets the UI fly
     // the value from its old slot straight into the node being deleted.
     const extractMin = (
@@ -302,7 +302,7 @@ export function buildTreeFrames(
       cur.status = "comparing";
       push({
         caption: `Looking for the smallest value, starting at ${cur.value}`,
-        note: cur.left ? "has a left child — keep going left" : "no left child — this is the smallest",
+        note: cur.left ? "has a left child, keep going left" : "no left child, this is the smallest",
         line: 5,
       });
 
@@ -329,9 +329,9 @@ export function buildTreeFrames(
         caption: `Compare ${value} with ${node.value}`,
         note:
           value < node.value
-            ? "smaller — go left"
+            ? "smaller, go left"
             : value > node.value
-              ? "larger — go right"
+              ? "larger, go right"
               : "found it",
         line: value === node.value ? 3 : value < node.value ? 1 : 2,
       });
@@ -364,7 +364,7 @@ export function buildTreeFrames(
 
       push({
         caption: `${node.value} has two children`,
-        note: "borrow its in-order successor — the smallest value in the right subtree",
+        note: "borrow its in-order successor, the smallest value in the right subtree",
         line: 5,
       });
       const { value: successorValue, valueId: successorValueId, newRoot } = extractMin(node.right);
@@ -472,7 +472,7 @@ export function buildTreeFrames(
     if (!unbalancedId) {
       push({
         caption: "Tree is already height-balanced",
-        note: "no rotation needed — try values like 10, 20, 30",
+        note: "no rotation needed. Try values like 10, 20, 30",
         line: 0,
       });
     } else {
@@ -490,7 +490,7 @@ export function buildTreeFrames(
         const rightBf = heightOf(nodes, rightChild.right) - heightOf(nodes, rightChild.left);
         if (rightBf < 0) {
           push({
-            caption: `${rightChild.value} is left-heavy — rotate it right first`,
+            caption: `${rightChild.value} is left-heavy, rotate it right first`,
             note: "RL case needs two rotations",
             line: 3,
           });
@@ -513,7 +513,7 @@ export function buildTreeFrames(
         const leftBf = heightOf(nodes, leftChild.right) - heightOf(nodes, leftChild.left);
         if (leftBf > 0) {
           push({
-            caption: `${leftChild.value} is right-heavy — rotate it left first`,
+            caption: `${leftChild.value} is right-heavy, rotate it left first`,
             note: "LR case needs two rotations",
             line: 3,
           });

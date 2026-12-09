@@ -6,6 +6,7 @@ import {
   buildRecursionFrames,
   type RecursionAlgoKey,
 } from "@/lib/recursion";
+import { pickQuestions, recursionQuestion } from "@/lib/predict";
 import { useFramePlayer } from "@/hooks/useFramePlayer";
 
 type UseRecursionPlayerOptions = {
@@ -17,7 +18,8 @@ export function useRecursionPlayer({ algo, initialParams }: UseRecursionPlayerOp
   const meta = RECURSION_ALGOS[algo];
   const [params, setParamsState] = useState<number[]>(initialParams ?? meta.defaultParams);
   const frames = useMemo(() => buildRecursionFrames(algo, params), [algo, params]);
-  const player = useFramePlayer(frames);
+  const questions = useMemo(() => pickQuestions(frames, recursionQuestion(algo)), [frames, algo]);
+  const player = useFramePlayer(frames, questions);
   const { reset } = player;
 
   const setParams = useCallback(

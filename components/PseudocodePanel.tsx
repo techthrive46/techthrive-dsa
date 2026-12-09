@@ -60,7 +60,7 @@ export function PseudocodePanel({ pseudocode, line, code }: PseudocodePanelProps
   const firstActive = rows.findIndex((r) => r.active);
 
   return (
-    <div className="paper-sheet flex min-w-0 flex-col rounded-xl p-5">
+    <div className="paper-sheet flex min-w-0 flex-col rounded-xl p-5 max-lg:order-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {code ? (
           <div role="tablist" aria-label="Code language" className="flex flex-wrap gap-1">

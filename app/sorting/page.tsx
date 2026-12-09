@@ -5,7 +5,7 @@ import { ALGO_LIST } from "@/lib/sorting";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Sorting Algorithms — AlgoThrive",
+  title: "Sorting Algorithms | AlgoThrive",
   description:
     "Watch 12 sorting algorithms, from bubble and insertion to merge, quick and heap sort, compare and swap bar by bar, with code in C++, Java and Python.",
   path: "/sorting",
@@ -25,7 +25,7 @@ export default function SortingPage() {
       </h1>
       <p className="mt-3 max-w-xl text-muted-foreground">
         Pick an algorithm to watch comparisons, swaps and sorted regions
-        animate on the graph-paper canvas — with pseudocode highlighting
+        animate on the graph-paper canvas, with pseudocode highlighting
         the line that&apos;s executing right now.
       </p>
 

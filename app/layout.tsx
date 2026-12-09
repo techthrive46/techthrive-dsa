@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   ...pageMetadata({
-    title: "AlgoThrive — Visual Data Structures & Algorithms for Students",
+    title: "AlgoThrive: Visual Data Structures & Algorithms for Students",
     description: SITE_DESCRIPTION,
     path: "/",
   }),

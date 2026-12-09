@@ -87,7 +87,8 @@ function RecursionVisualizerInner({
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      {/* Below `lg` these join the page column, where the code moves under the controls. */}
+      <div className="contents gap-6 lg:grid lg:grid-cols-[1.5fr_1fr]">
         {algo.hasTowers && frame.towers ? (
           <HanoiTowersCanvas towers={frame.towers} />
         ) : (
@@ -95,33 +96,22 @@ function RecursionVisualizerInner({
         )}
         <PseudocodePanel
           pseudocode={algo.pseudocode}
-          line={frame.line}
+          line={player.quiz.question ? -1 : frame.line}
           code={RECURSION_CODE[algoKey]}
         />
       </div>
 
-      {algo.hasTree && frame.tree ? <CallTreeCanvas tree={frame.tree} /> : null}
-
       <FrameCaption
         caption={frame.caption}
-        note={frame.note}
+        note={player.quiz.question ? "" : frame.note}
         frameIndex={player.currentIndex}
         totalFrames={player.totalFrames}
       />
 
+      {algo.hasTree && frame.tree ? <CallTreeCanvas tree={frame.tree} /> : null}
+
       <RecursionControls
-        isPlaying={player.isPlaying}
-        isAtEnd={player.isAtEnd}
-        currentIndex={player.currentIndex}
-        totalFrames={player.totalFrames}
-        speed={player.speed}
-        onPlay={player.play}
-        onPause={player.pause}
-        onStepForward={player.stepForward}
-        onStepBackward={player.stepBackward}
-        onReset={player.reset}
-        onSpeedChange={player.setSpeed}
-        onRandomize={player.randomize}
+        player={player}
         paramLabels={algo.paramLabels}
         params={player.params}
         minParams={algo.minParams}
@@ -141,6 +131,7 @@ function RecursionVisualizerInner({
           totalSteps: player.totalFrames,
           frame: frame,
           previousCaption: player.frames[player.currentIndex - 1]?.caption,
+          pendingQuestion: player.quiz.question?.prompt,
         }}
         agent={{
           frames: player.frames,
@@ -159,7 +150,7 @@ function RecursionVisualizerInner({
         space={algo.space}
         stats={[
           { label: "Calls", value: frame.calls },
-          { label: "Result", value: frame.result ?? "—" },
+          { label: "Result", value: frame.result ?? "-" },
         ]}
       />
     </div>

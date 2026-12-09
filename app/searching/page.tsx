@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { SEARCH_ALGO_LIST } from "@/lib/searching";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Searching Algorithms — AlgoThrive",
+  title: "Searching Algorithms | AlgoThrive",
   description:
     "Watch linear, binary, jump, interpolation, exponential and ternary search step through an array, with pointers, a shrinking window and pseudocode in sync.",
   path: "/searching",
@@ -24,7 +24,7 @@ export default function SearchingPage() {
         Searching Algorithms
       </h1>
       <p className="mt-3 max-w-xl text-muted-foreground">
-        Pick a target and watch the search hunt for it — every value it checks,
+        Pick a target and watch the search hunt for it: every value it checks,
         every index it rules out, and the exact pseudocode line doing the work.
       </p>
 

@@ -43,49 +43,49 @@ export function VisualizerCanvas({ frame }: VisualizerCanvasProps) {
           {/* Workflow Badges */}
           <div className="flex flex-wrap items-center gap-2">
             {minPointer !== null && minPointer !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 font-mono text-xs font-bold text-amber-600 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 font-mono text-xs font-bold text-amber-600">
                 Min: {frame.array[minPointer]?.value ?? minPointer} (idx {minPointer})
               </span>
             )}
 
             {keyIndex !== null && keyIndex !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-blue-500/15 px-2 py-0.5 font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+              <span className="inline-flex items-center gap-1 rounded bg-blue-500/15 px-2 py-0.5 font-mono text-xs font-bold text-blue-600">
                 Key: {frame.array[keyIndex]?.value ?? keyIndex}
               </span>
             )}
 
             {gap !== null && gap !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-purple-500/15 px-2 py-0.5 font-mono text-xs font-bold text-purple-600 dark:text-purple-400">
+              <span className="inline-flex items-center gap-1 rounded bg-purple-500/15 px-2 py-0.5 font-mono text-xs font-bold text-purple-600">
                 Gap = {gap}
               </span>
             )}
 
             {direction && (
-              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-bold text-emerald-600">
                 {direction === "forward" ? "Forward L→R ➡️" : "Backward R←L ⬅️"}
               </span>
             )}
 
             {digitPlace !== null && digitPlace !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-indigo-500/15 px-2 py-0.5 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <span className="inline-flex items-center gap-1 rounded bg-indigo-500/15 px-2 py-0.5 font-mono text-xs font-bold text-indigo-600">
                 Place = {digitPlace}s
               </span>
             )}
 
             {heapSize !== null && heapSize !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-teal-500/15 px-2 py-0.5 font-mono text-xs font-bold text-teal-600 dark:text-teal-400">
+              <span className="inline-flex items-center gap-1 rounded bg-teal-500/15 px-2 py-0.5 font-mono text-xs font-bold text-teal-600">
                 Heap Size = {heapSize}
               </span>
             )}
 
             {gnomePos !== null && gnomePos !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">
+              <span className="inline-flex items-center gap-1 rounded bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-bold text-rose-600">
                 Gnome Pos = {gnomePos}
               </span>
             )}
 
             {pivot !== null && pivot !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-bold text-rose-600 dark:text-rose-400">
+              <span className="inline-flex items-center gap-1 rounded bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-bold text-rose-600">
                 Pivot = {frame.array[pivot]?.value}
               </span>
             )}
@@ -173,7 +173,7 @@ export function VisualizerCanvas({ frame }: VisualizerCanvasProps) {
       {direction && (
         <div className="border-t border-dashed border-border pt-4">
           <div className="mb-3 flex items-center justify-between">
-            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600">
               Cocktail Shaker Pass Direction
             </h4>
             <span className="text-xs text-muted-foreground">
@@ -203,7 +203,7 @@ export function VisualizerCanvas({ frame }: VisualizerCanvasProps) {
       {gap !== null && gap !== undefined && (
         <div className="border-t border-dashed border-border pt-4">
           <div className="mb-3 flex items-center justify-between">
-            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-purple-600">
               Shell Sort Gap Sub-Sequences <span className="font-sans normal-case text-muted-foreground">(gap = {gap})</span>
             </h4>
             <span className="text-xs text-muted-foreground">
@@ -219,7 +219,7 @@ export function VisualizerCanvas({ frame }: VisualizerCanvasProps) {
               }
               return (
                 <div key={trackIdx} className="flex flex-col gap-1 rounded-lg border border-purple-500/20 bg-purple-500/5 p-2.5">
-                  <span className="font-mono text-[11px] font-bold text-purple-600 dark:text-purple-300">
+                  <span className="font-mono text-[11px] font-bold text-purple-600">
                     Gap Track {trackIdx + 1}
                   </span>
                   <div className="flex flex-wrap gap-1">
@@ -391,7 +391,7 @@ export function VisualizerCanvas({ frame }: VisualizerCanvasProps) {
 
                 let bgClass = "bg-card border-primary text-foreground";
                 if (isExcluded) {
-                  bgClass = "bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400 opacity-60";
+                  bgClass = "bg-emerald-500/15 border-emerald-500 text-emerald-600 opacity-60";
                 } else if (isSwapping) {
                   bgClass = "bg-rose-500 border-rose-500 text-white font-bold shadow-md scale-110";
                 } else if (isComparing) {

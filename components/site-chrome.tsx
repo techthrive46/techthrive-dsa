@@ -24,7 +24,7 @@ export function SiteFooter() {
           built for students who think in pictures
         </p>
         <p className="text-sm text-muted-foreground">
-          Made by <span className="font-bold text-foreground">TechThrive</span>
+          Made by <span className="font-bold text-foreground">ArsThrive</span>
           {SOCIAL_LINKS.youtube || SOCIAL_LINKS.instagram ? ", learn more with us on" : null}
           {SOCIAL_LINKS.youtube ? (
             <>

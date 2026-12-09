@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isSearchAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = SEARCH_ALGOS[slug];
   return pageMetadata({
-    title: `${algo.name} — AlgoThrive`,
+    title: `${algo.name} | AlgoThrive`,
     description: SEARCHING_GUIDES[slug].summary,
     path: `/searching/${slug}`,
   });
