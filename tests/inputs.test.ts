@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   ARRAY_LIMITS,
+  ARRAY_PRESETS,
+  presetArray,
   TREE_LIMITS,
   intFromParam,
   intListFromParam,
@@ -53,5 +55,41 @@ describe("reading shared links", () => {
   it("reads an operations script for the right structure only", () => {
     expect(scriptFromParam("push 5,pop", "stack")).toEqual([{ type: "push", value: 5 }, { type: "pop" }]);
     expect(scriptFromParam("push 5,pop", "queue")).toBeUndefined();
+  });
+});
+
+describe("presetArray", () => {
+  let seed = 1;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const isAscending = (values: number[]) => values.every((v, i) => i === 0 || values[i - 1] <= v);
+
+  for (const { key } of ARRAY_PRESETS) {
+    it(`${key} stays within the array limits`, () => {
+      for (let run = 0; run < 200; run++) {
+        const values = presetArray(key, 8, rand);
+        expect(values).toHaveLength(8);
+        const text = values.join(", ");
+        expect(parseIntList(text, ARRAY_LIMITS)).toEqual({ ok: true, values });
+      }
+    });
+  }
+
+  it("sorted, reversed and nearly sorted have the right shape", () => {
+    for (let run = 0; run < 200; run++) {
+      expect(isAscending(presetArray("sorted", 8, rand))).toBe(true);
+      expect(isAscending(presetArray("reversed", 8, rand).reverse())).toBe(true);
+      const nearly = presetArray("nearly", 8, rand);
+      expect(isAscending(nearly)).toBe(false);
+      expect(isAscending([...nearly].sort((a, b) => a - b))).toBe(true);
+    }
+  });
+
+  it("few unique uses at most three values", () => {
+    for (let run = 0; run < 200; run++) {
+      expect(new Set(presetArray("few-unique", 8, rand)).size).toBeLessThanOrEqual(3);
+    }
   });
 });

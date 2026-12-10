@@ -127,6 +127,7 @@ function SortingVisualizerInner({
         player={player}
         onSetArray={player.setArray}
         defaultArrayText={player.array.join(", ")}
+        presets
       />
 
       <TutorPanel

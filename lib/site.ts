@@ -5,6 +5,19 @@ export const SITE_NAME = "AlgoThrive";
 export const SITE_DESCRIPTION =
   "Learn DSA by watching it move. Play, pause and step through sorting, searching, two pointers, hashing, linked lists, trees, graphs, recursion, stacks and queues on animated graph paper.";
 
+/** Every topic, in the order the header and footer list them. */
+export const TOPIC_LINKS = [
+  { href: "/sorting", label: "Sorting" },
+  { href: "/searching", label: "Searching" },
+  { href: "/two-pointers", label: "Two Pointers" },
+  { href: "/hashing", label: "Hashing" },
+  { href: "/linked-lists", label: "Linked Lists" },
+  { href: "/trees", label: "Trees" },
+  { href: "/graphs", label: "Graphs" },
+  { href: "/recursion", label: "Recursion" },
+  { href: "/stacks-queues", label: "Stacks & Queues" },
+] as const;
+
 /** The live site. */
 export const PRODUCTION_URL = "https://algo.arsthrive.com";
 
@@ -108,4 +121,57 @@ export function pageMetadata({
       description,
     },
   };
+}
+
+/** schema.org data for one visualizer page, read by search engines and AI answer engines. */
+export function learningResourceJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: `${name} Visualizer`,
+    description,
+    url: `${SITE_URL}${path}`,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    learningResourceType: ["Interactive visualization", "Study notes"],
+    educationalLevel: "Beginner",
+    teaches: name,
+    about: { "@type": "Thing", name: "Data structures and algorithms" },
+    provider: { "@type": "Organization", name: "ArsThrive", url: SITE_URL },
+  };
+}
+
+/** schema.org data for the home page: the site and the web app itself. */
+export function siteJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any (web browser)",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+      creator: { "@type": "Organization", name: "ArsThrive" },
+    },
+  ];
 }

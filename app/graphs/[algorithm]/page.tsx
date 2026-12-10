@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { algorithm: slug } = await params;
   if (!isGraphKey(slug)) return { title: "Algorithm not found" };
   return pageMetadata({
-    title: `${GRAPH_OPS[slug].name} | AlgoThrive`,
+    title: `${GRAPH_OPS[slug].name} Visualizer | AlgoThrive`,
     description: GRAPH_GUIDES[slug].summary,
     path: `/graphs/${slug}`,
   });
@@ -34,7 +34,7 @@ export default async function GraphAlgorithmPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <GraphVisualizer op={slug} />
-      <AlgorithmGuide name={GRAPH_OPS[slug].name} guide={GRAPH_GUIDES[slug]} />
+      <AlgorithmGuide name={GRAPH_OPS[slug].name} guide={GRAPH_GUIDES[slug]} path={`/graphs/${slug}`} />
     </main>
   );
 }

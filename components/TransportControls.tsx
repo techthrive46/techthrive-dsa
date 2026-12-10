@@ -53,6 +53,7 @@ const LABEL = "max-sm:sr-only";
  */
 export function TransportControls({ player }: { player: TransportPlayer }) {
   const { isPlaying, isAtEnd, currentIndex, totalFrames, quiz } = player;
+  usePlaybackShortcuts(player);
 
   return (
     <div
@@ -66,6 +67,7 @@ export function TransportControls({ player }: { player: TransportPlayer }) {
         <button
           type="button"
           onClick={isPlaying ? player.pause : player.play}
+          aria-keyshortcuts="Space"
           className="ink-lift inline-flex items-center gap-2 rounded-md border border-foreground/80 bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-[4px_4px_0_0_var(--ink)] sm:px-5"
         >
           {isPlaying ? (
@@ -83,6 +85,7 @@ export function TransportControls({ player }: { player: TransportPlayer }) {
           type="button"
           onClick={player.stepBackward}
           disabled={currentIndex === 0}
+          aria-keyshortcuts="ArrowLeft"
           className={BUTTON}
         >
           <SkipBack className="size-4" /> <span className={LABEL}>Back</span>
@@ -92,6 +95,7 @@ export function TransportControls({ player }: { player: TransportPlayer }) {
           type="button"
           onClick={player.stepForward}
           disabled={isAtEnd || quiz.question !== null}
+          aria-keyshortcuts="ArrowRight"
           className={BUTTON}
         >
           <SkipForward className="size-4" /> <span className={LABEL}>Forward</span>
@@ -133,8 +137,51 @@ export function TransportControls({ player }: { player: TransportPlayer }) {
           <Brain className="size-4" /> Predict
         </button>
       </div>
+
+      <p className="font-mono text-[11px] text-muted-foreground max-lg:hidden" aria-hidden>
+        Space play / pause · ← → step
+      </p>
     </div>
   );
+}
+
+/**
+ * Space plays and pauses, the left and right arrows step. Keys are left alone while typing in a
+ * field, on the step slider (which uses the arrows itself), with a modifier held, and for Space
+ * on a focused button or link, which Space already presses.
+ */
+function usePlaybackShortcuts(player: TransportPlayer) {
+  const playerRef = useRef(player);
+  useEffect(() => {
+    playerRef.current = player;
+  });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable=''], [contenteditable='true'], [role='dialog']")) {
+        return;
+      }
+      const p = playerRef.current;
+      if (e.key === " ") {
+        if (target?.closest("button, a, summary")) return;
+        e.preventDefault();
+        if (p.isPlaying) p.pause();
+        else p.play();
+      } else if (e.key === "ArrowRight") {
+        if (p.isAtEnd || p.quiz.question !== null) return;
+        e.preventDefault();
+        p.stepForward();
+      } else if (e.key === "ArrowLeft") {
+        if (p.currentIndex === 0) return;
+        e.preventDefault();
+        p.stepBackward();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
 }
 
 /** Predict mode: the question for this step, or how the last one went. */

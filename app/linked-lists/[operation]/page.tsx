@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isListOpKey(slug)) return { title: "Operation not found" };
   const op = LIST_OPS[slug];
   return pageMetadata({
-    title: `${op.name} | AlgoThrive`,
+    title: `${op.name} Visualizer | AlgoThrive`,
     description: LINKED_LIST_GUIDES[slug].summary,
     path: `/linked-lists/${slug}`,
   });
@@ -38,7 +38,7 @@ export default async function LinkedListOperationPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <LinkedListVisualizer opKey={slug} />
-      <AlgorithmGuide name={LIST_OPS[slug].name} guide={LINKED_LIST_GUIDES[slug]} />
+      <AlgorithmGuide name={LIST_OPS[slug].name} guide={LINKED_LIST_GUIDES[slug]} path={`/linked-lists/${slug}`} />
     </main>
   );
 }

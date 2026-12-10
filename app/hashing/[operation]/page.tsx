@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { operation: slug } = await params;
   if (!isHashKey(slug)) return { title: "Operation not found" };
   return pageMetadata({
-    title: `${HASH_OPS[slug].name} | AlgoThrive`,
+    title: `${HASH_OPS[slug].name} Visualizer | AlgoThrive`,
     description: HASHING_GUIDES[slug].summary,
     path: `/hashing/${slug}`,
   });
@@ -34,7 +34,7 @@ export default async function HashingOperationPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <HashVisualizer op={slug} />
-      <AlgorithmGuide name={HASH_OPS[slug].name} guide={HASHING_GUIDES[slug]} />
+      <AlgorithmGuide name={HASH_OPS[slug].name} guide={HASHING_GUIDES[slug]} path={`/hashing/${slug}`} />
     </main>
   );
 }

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isTreeOpKey(slug)) return { title: "Operation not found" };
   const op = TREE_OPS[slug];
   return pageMetadata({
-    title: `${op.name} | AlgoThrive`,
+    title: `${op.name} Visualizer | AlgoThrive`,
     description: TREE_GUIDES[slug].summary,
     path: `/trees/${slug}`,
   });
@@ -38,7 +38,7 @@ export default async function TreeOperationPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <TreeVisualizer opKey={slug} />
-      <AlgorithmGuide name={TREE_OPS[slug].name} guide={TREE_GUIDES[slug]} />
+      <AlgorithmGuide name={TREE_OPS[slug].name} guide={TREE_GUIDES[slug]} path={`/trees/${slug}`} />
     </main>
   );
 }

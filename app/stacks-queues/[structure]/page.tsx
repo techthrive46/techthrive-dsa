@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isStructureKey(slug)) return { title: "Structure not found" };
   const meta = STRUCTURES[slug];
   return pageMetadata({
-    title: `${meta.name} | AlgoThrive`,
+    title: `${meta.name} Visualizer | AlgoThrive`,
     description: STACKS_QUEUES_GUIDES[slug].summary,
     path: `/stacks-queues/${slug}`,
   });
@@ -42,7 +42,7 @@ export default async function StackQueueDetailPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <StackQueueVisualizer structureKey={slug} />
-      <AlgorithmGuide name={STRUCTURES[slug].name} guide={STACKS_QUEUES_GUIDES[slug]} />
+      <AlgorithmGuide name={STRUCTURES[slug].name} guide={STACKS_QUEUES_GUIDES[slug]} path={`/stacks-queues/${slug}`} />
     </main>
   );
 }

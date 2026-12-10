@@ -101,3 +101,51 @@ export function scriptFromParam(
   const result = parseScript(structure, raw);
   return result.ok ? result.ops : undefined;
 }
+
+/** One-tap starting arrays for the sorting visualizer, each built to show off a different case. */
+export const ARRAY_PRESETS = [
+  { key: "random", label: "Random" },
+  { key: "sorted", label: "Sorted" },
+  { key: "reversed", label: "Reversed" },
+  { key: "nearly", label: "Nearly sorted" },
+  { key: "few-unique", label: "Few unique" },
+] as const;
+
+export type ArrayPreset = (typeof ARRAY_PRESETS)[number]["key"];
+
+/**
+ * An array of `size` values for a preset, all within ARRAY_LIMITS. `rand` returns a number in
+ * [0, 1) and is only there so tests can make the result repeatable.
+ */
+export function presetArray(preset: ArrayPreset, size = 8, rand: () => number = Math.random): number[] {
+  const pick = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1));
+  // Distinct values spread over 1..15, in ascending order.
+  const ascending = () => {
+    const pool = Array.from({ length: 15 }, (_, i) => i + 1);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = pick(0, i);
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, size).sort((a, b) => a - b);
+  };
+
+  switch (preset) {
+    case "random":
+      return Array.from({ length: size }, () => pick(1, 15));
+    case "sorted":
+      return ascending();
+    case "reversed":
+      return ascending().reverse();
+    case "nearly": {
+      // Sorted, then one adjacent pair swapped.
+      const values = ascending();
+      const i = pick(0, size - 2);
+      [values[i], values[i + 1]] = [values[i + 1], values[i]];
+      return values;
+    }
+    case "few-unique": {
+      const choices = [pick(1, 5), pick(6, 10), pick(11, 15)];
+      return Array.from({ length: size }, () => choices[pick(0, choices.length - 1)]);
+    }
+  }
+}
