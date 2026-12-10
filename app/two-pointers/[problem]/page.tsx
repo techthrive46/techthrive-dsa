@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { problem: slug } = await params;
   if (!isTpKey(slug)) return { title: "Problem not found" };
   return pageMetadata({
-    title: `${TP_PROBLEMS[slug].name} | AlgoThrive`,
+    title: `${TP_PROBLEMS[slug].name} Visualizer | AlgoThrive`,
     description: TWO_POINTER_GUIDES[slug].summary,
     path: `/two-pointers/${slug}`,
   });
@@ -34,7 +34,7 @@ export default async function TwoPointerProblemPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <TwoPointerVisualizer problem={slug} />
-      <AlgorithmGuide name={TP_PROBLEMS[slug].name} guide={TWO_POINTER_GUIDES[slug]} />
+      <AlgorithmGuide name={TP_PROBLEMS[slug].name} guide={TWO_POINTER_GUIDES[slug]} path={`/two-pointers/${slug}`} />
     </main>
   );
 }

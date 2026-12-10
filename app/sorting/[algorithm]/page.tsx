@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = ALGOS[slug];
   return pageMetadata({
-    title: `${algo.name} | AlgoThrive`,
+    title: `${algo.name} Visualizer | AlgoThrive`,
     description: SORTING_GUIDES[slug].summary,
     path: `/sorting/${slug}`,
   });
@@ -38,7 +38,7 @@ export default async function SortingAlgorithmPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <SortingVisualizer algoKey={slug} />
-      <AlgorithmGuide name={ALGOS[slug].name} guide={SORTING_GUIDES[slug]} />
+      <AlgorithmGuide name={ALGOS[slug].name} guide={SORTING_GUIDES[slug]} path={`/sorting/${slug}`} />
     </main>
   );
 }

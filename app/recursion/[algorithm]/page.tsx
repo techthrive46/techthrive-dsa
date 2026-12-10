@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isRecursionAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = RECURSION_ALGOS[slug];
   return pageMetadata({
-    title: `${algo.name} | AlgoThrive`,
+    title: `${algo.name} Visualizer | AlgoThrive`,
     description: RECURSION_GUIDES[slug].summary,
     path: `/recursion/${slug}`,
   });
@@ -42,7 +42,7 @@ export default async function RecursionAlgorithmPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <RecursionVisualizer algoKey={slug} />
-      <AlgorithmGuide name={RECURSION_ALGOS[slug].name} guide={RECURSION_GUIDES[slug]} />
+      <AlgorithmGuide name={RECURSION_ALGOS[slug].name} guide={RECURSION_GUIDES[slug]} path={`/recursion/${slug}`} />
     </main>
   );
 }

@@ -15,6 +15,8 @@ import {
   Code2,
 } from "lucide-react";
 import { HeroDemo } from "@/components/hero-demo";
+import { JsonLd } from "@/components/JsonLd";
+import { siteJsonLd } from "@/lib/site";
 
 const topics = [
   {
@@ -103,6 +105,7 @@ const features = [
 export default function Index() {
   return (
     <main className="mx-auto max-w-6xl flex-1 px-5">
+      <JsonLd data={siteJsonLd()} />
       <section className="grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
         <div>
           <p className="script-note text-2xl text-primary">learn it by watching it move</p>

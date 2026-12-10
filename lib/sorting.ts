@@ -317,6 +317,25 @@ export const ALGOS: Record<AlgoKey, AlgoMeta> = {
 
 export const ALGO_LIST = Object.values(ALGOS);
 
+/** How the sorting page groups the algorithms. Every algorithm is in exactly one group. */
+export const SORT_GROUPS: { title: string; note: string; keys: AlgoKey[] }[] = [
+  {
+    title: "Simple sorts",
+    note: "O(n²) comparisons, easy to trace by hand. Start here.",
+    keys: ["bubble", "selection", "insertion", "cocktail", "gnome"],
+  },
+  {
+    title: "Efficient comparison sorts",
+    note: "Divide and conquer, heaps and gaps: the O(n log n) workhorses.",
+    keys: ["merge", "quick", "heap", "shell"],
+  },
+  {
+    title: "Non-comparison sorts",
+    note: "Never compare two values. They beat O(n log n) on small integer ranges.",
+    keys: ["counting", "radix", "bucket"],
+  },
+];
+
 function clone(a: Item[]): Item[] {
   return a.map((x) => ({ ...x }));
 }

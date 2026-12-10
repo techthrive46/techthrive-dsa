@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NavLinks } from "@/components/NavLinks";
 import { FeedbackLink } from "@/components/FeedbackLink";
-import { SOCIAL_LINKS } from "@/lib/site";
+import { SOCIAL_LINKS, TOPIC_LINKS } from "@/lib/site";
 
 export function SiteNav() {
   return (
@@ -20,6 +20,17 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-dashed border-border">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-1 px-5 py-8 text-center">
+        <nav aria-label="All topics" className="mb-4">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-bold">
+            {TOPIC_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className="transition-colors hover:text-primary">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="script-note text-lg text-primary">
           built for students who think in pictures
         </p>

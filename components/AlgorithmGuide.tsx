@@ -1,16 +1,19 @@
 import { Check, Info, MessageCircleQuestion, X } from "lucide-react";
 import type { Guide } from "@/lib/guides/types";
+import { JsonLd } from "@/components/JsonLd";
+import { learningResourceJsonLd } from "@/lib/site";
 
 /**
  * Study notes under each visualizer: complexity cases, when to use it, and interview questions.
  * A server component, so the text is in the page's HTML for search engines and readers alike.
  */
-export function AlgorithmGuide({ name, guide }: { name: string; guide: Guide }) {
+export function AlgorithmGuide({ name, guide, path }: { name: string; guide: Guide; path: string }) {
   return (
     <section
       aria-labelledby="guide-heading"
       className="mx-auto w-full max-w-6xl px-5 pt-4 pb-14"
     >
+      <JsonLd data={learningResourceJsonLd({ name, description: guide.summary, path })} />
       <div className="flex flex-wrap items-end justify-between gap-2 border-t border-dashed border-border pt-10">
         <h2 id="guide-heading" className="heading-slab text-2xl sm:text-3xl">
           {name}: study notes

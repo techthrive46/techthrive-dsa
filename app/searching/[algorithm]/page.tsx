@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!isSearchAlgoKey(slug)) return { title: "Algorithm not found" };
   const algo = SEARCH_ALGOS[slug];
   return pageMetadata({
-    title: `${algo.name} | AlgoThrive`,
+    title: `${algo.name} Visualizer | AlgoThrive`,
     description: SEARCHING_GUIDES[slug].summary,
     path: `/searching/${slug}`,
   });
@@ -42,7 +42,7 @@ export default async function SearchingAlgorithmPage({ params }: PageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <SearchVisualizer algoKey={slug} />
-      <AlgorithmGuide name={SEARCH_ALGOS[slug].name} guide={SEARCHING_GUIDES[slug]} />
+      <AlgorithmGuide name={SEARCH_ALGOS[slug].name} guide={SEARCHING_GUIDES[slug]} path={`/searching/${slug}`} />
     </main>
   );
 }

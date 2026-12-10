@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { TransportControls, type TransportPlayer } from "@/components/TransportControls";
-import { ARRAY_LIMITS, parseIntList } from "@/lib/inputs";
+import { ARRAY_LIMITS, ARRAY_PRESETS, parseIntList, presetArray } from "@/lib/inputs";
 
 type PlaybackControlsProps = {
   player: TransportPlayer;
@@ -11,6 +11,8 @@ type PlaybackControlsProps = {
   /** Extra controls (e.g. a search target) shown under the custom array row. */
   children?: ReactNode;
   hint?: string;
+  /** Show one-tap Random / Sorted / Reversed / … buttons. Off for searches, which need sorted input. */
+  presets?: boolean;
 };
 
 const { minSize: MIN_SIZE, maxSize: MAX_SIZE, minValue: MIN_VALUE, maxValue: MAX_VALUE } =
@@ -22,6 +24,7 @@ export function PlaybackControls({
   defaultArrayText = "8, 3, 11, 6, 1, 9, 4, 7",
   children,
   hint,
+  presets = false,
 }: PlaybackControlsProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   // Tied to the array it was raised on, so loading another array clears it.
@@ -67,6 +70,25 @@ export function PlaybackControls({
         </div>
         {error?.arrayText === defaultArrayText ? (
           <p className="text-sm font-bold text-destructive">{error.message}</p>
+        ) : null}
+
+        {presets ? (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Try an input">
+            <span className="text-sm font-bold text-muted-foreground">Try</span>
+            {ARRAY_PRESETS.map(({ key, label }) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  onSetArray(presetArray(key));
+                }}
+                className="rounded-full border border-border bg-card px-3 py-1 text-xs font-bold transition-colors hover:bg-accent"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         ) : null}
 
         {children}
